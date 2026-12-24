@@ -61,6 +61,7 @@ section{padding-block:40px}#more>.in>section+section{border-top:2px solid var(--
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .big{font-size:22px;font-weight:900;line-height:1.35;margin:0}
+.sun{display:flex;gap:18px;align-items:center;margin-bottom:14px}.sun svg{width:92px;flex:none}#sun dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}#sun dl div{background:var(--paper);border-radius:20px;padding:16px 20px;box-shadow:var(--lift)}#sun dt{font-size:14px;font-weight:700;margin-bottom:4px}#sun dd{margin:0}.sw{display:inline-flex;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #0003}
 .white{background:var(--peach)}.sky{background:#d8effa}
 #ask2 section{padding-top:20px}#ask2{background:linear-gradient(#ffd9a6,var(--peach))}
 #wish{display:flex;gap:10px;margin:14px 0}#w{flex:1;min-height:58px;border-radius:29px;padding-inline:24px;font-size:17px;border-color:#fff;box-shadow:var(--lift)}#wish button{min-height:58px;border-radius:29px;padding-inline:28px}
@@ -76,7 +77,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:22px}#list p{margin:0}
 #find{flex:1 1 200px}
 footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
-@media(max-width:800px){.top{grid-template:"head" "art" "panel"/minmax(0,1fr);min-height:0;padding-block:20px 28px}.art{margin-bottom:14px}#wheel{max-width:min(420px,100%)}.going #wheel{max-width:270px}.going #cap,.going .key,.going #lead{display:none}.res{grid-template:"head" "panel" "art"/minmax(0,1fr)}.res .art{margin:24px 0 0}.two,.three,ol.steps,#list,#hits{grid-template-columns:minmax(0,1fr)}.cloud{width:170px}}
+@media(max-width:800px){.top{grid-template:"head" "art" "panel"/minmax(0,1fr);min-height:0;padding-block:20px 28px}.art{margin-bottom:14px}#wheel{max-width:min(420px,100%)}.going #wheel{max-width:270px}.going #cap,.going .key,.going #lead{display:none}.res{grid-template:"head" "panel" "art"/minmax(0,1fr)}.res .art{margin:24px 0 0}.two,.three,ol.steps,#list,#hits,#sun dl{grid-template-columns:minmax(0,1fr)}.cloud{width:170px}}
 @media(max-width:480px){.one{display:block;text-align:left}.cov.main{width:170px;display:flex;margin-inline:auto}#wish{display:grid}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -101,9 +102,10 @@ footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
 <form id="wish"><input id="w" type="search" maxlength="80" autocomplete="off" enterkeyhint="search" placeholder="例：人と比べて落ち込んでしまう" aria-labelledby="wq"><button class="pri">本を探す</button></form>
 <div class="row" id="chips"></div><p class="small" style="margin:12px 0 0">入れた言葉は、保存も送信もしません。</p><div id="care" hidden></div><p id="wn" role="status" style="margin:18px 0 0"></p><div id="hits"></div><div class="row"><button id="wm" hidden>ほかの本も見る</button></div></section></div>
 <div id="more" hidden></div>
+<section class="in" id="maker"><h2>製作者の思い</h2><p>この診断は、自分がふらっと本屋に立ち寄ったときに、ちょうど根本から悩んでいた生きづらさの解釈を変えてくれるような、運命の本に出会った経験から、一人でも多くの人がいい気分で今を生きられるヒントを提供できたらと思い、作りました。</p></section>
 <div class="sky"><section class="in" id="how"><h2>星と気分で、こう選んでいます</h2><div class="three">
-<div><h3>1. 生まれた日の空を計算する</h3><p>太陽、月、水星、金星、火星、木星、土星が、生まれた日にどの星座のどこにいたかを計算します。体の本は火星、心の本は月、社会の本は太陽を、いちばん重く見ます。</p></div>
-<div><h3>2. 今日の空を重ねる</h3><p>今日の天体の位置も足します。順行中の星はそのまま、逆行中の星は半分の重さです。月が満ちる間は学ぶ本や前を向く本、欠ける間は休む本や笑える本が少し出やすくなります。水星の逆行中は、違う角度から触れる本を後押しします。</p></div>
+<div><h3>1. 生まれた日の星を見る</h3><p>「魂の設計図」といわれる西洋占星術の考え方をもとに、生まれた日の星の位置から本を選びます。例えば、太陽は自分の人生のテーマになりやすい本、月は心が安らぐ本、火星は体を動かす力になる本を選ぶ手がかりです。</p></div>
+<div><h3>2. 今日の空を重ねる</h3><p>今日の星の位置も合わせて見ます。逆行中（後ろに進むように見える時期）の星は、影響をひかえめにしています。月が満ちる間は学ぶ本や前を向く本、欠ける間は休む本や笑える本が少し出やすくなります。水星の逆行中は、違う角度から気持ちに触れる本が出やすくなります。</p></div>
 <div><h3>3. 気分と合わせて1冊にする</h3><p>選んだ気分に合う本の中から、星の相性がいちばん高い本を選びます。空は毎日動くので、同じ答えでも日によって結果が変わることがあります。</p></div></div>
 <h3 style="margin-top:22px">言葉で探すとき</h3><p>「あなたの知りたいことは？」では、入れた言葉と、意味の近い言葉を、書名と紹介文から探します。近さが同じくらいの本は、今日の空と相性のよい順に並びます。</p><h3>2つの本棚</h3><p>100冊の本棚は、ミリオンセラーや話題作から選んだ本です。全作品の本棚は、公式ストアに載っていた1,245冊を中心にした1,246冊です。どの本も、公式ストアなどの説明文を読んで星座と気分を割り当て、紹介文を書きました。ストアにない絶版の本などは入っていません。</p><p>病気や死別、事件などを扱う58冊は、思いがけず届くとつらい場合があるため、診断では選ばず、一覧にだけ載せています。</p>
 <p class="small" style="margin:18px 0 0">星座で本を選ぶこと、新月や満月、水星逆行に合わせて読むことは、『星のビブリオ占い』（星尾夜見）の公開されている紹介文と目次を参考にしました。計算と本の割り当てはこのサイト独自のもので、同書の診断結果とは異なります。占いは楽しみとしてお使いください。</p></section></div>
@@ -121,6 +123,21 @@ const SITE=/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(locatio
 
 const $=i=>document.getElementById(i),mod=(a,n)=>((a%n)+n)%n;
 const SIGN=['おひつじ','おうし','ふたご','かに','しし','おとめ','てんびん','さそり','いて','やぎ','みずがめ','うお'];
+/* 太陽星座の読み解き（『星のビブリオ占い』を参考に、このサイトの言葉で書いたもの）。表示だけに使い、本の選び方には使わない。
+   [ひとことで言うと, 人生のテーマ, 役に立ちやすい知識, 本の分野, 表紙の色, 気にとめたい言葉] */
+const SUN=[
+['先頭に立って動く人','まだ誰もしていないことに飛び込み、つまずきながらも「自分はここにいる」と示していくこと','やる気に火をつけ、最初の一歩を後押ししてくれる知識','はじめること、行動力、運動',[['赤','#d8392b']],'スタート、始まり、運動、ひらめき'],
+['一歩ずつ形にする人','自分のペースを守りながら、思い描いたことを着実に形にしていくこと','暮らしとお金を整え、心を落ち着かせてくれる知識','お金、食べ歩き、奥の深い入門書',[['緑','#4f8a4b'],['茶','#8a5a3a'],['アースカラー','#b79a6b']],'一歩一歩、豊かさ、自然、リラックス、暮らし'],
+['軽やかに知を楽しむ人','好奇心のままに学び、ものごとの二つの面を行き来しながら、言葉で人とつながること','いくつもの見方をくれて、「知りたい」を満たしてくれる知識','マーケティング、コミュニケーション',[['レモンイエロー','#f3e04a'],['オレンジ','#ef8a3c'],['オリーブ','#85873a']],'知性、言葉、人間関係、読書、ゲーム'],
+['心を尽くして守る人','大切な人との絆を育て、安心できる居場所を守ること','人の気持ちや、関係の育て方が深くわかる知識','心理学、人間関係、パートナーシップ',[['乳白色','#fbf6ea']],'共感、信じる、家族、安心、助ける'],
+['揺るがない力で照らす人','孤高をおそれず、使命感をもって、自分らしさを堂々と表すこと','心の底からわくわくして、本当の自分を感じられる知識','リーダーシップ、マネジメント、帝王学、自己表現',[['ゴールド','#d3a62f'],['黄','#f6cf3c'],['オレンジ','#ef8a3c']],'カリスマ、孤高、演出、使命感、克服'],
+['細やかに見つめる人','よく観察し、整えることで、まわりの人を支えること','ものごとを分析する力と、美しさを感じる心を育ててくれる知識','分析や観察の本、芸術',[['濃い緑','#2f5d43'],['アースカラー','#b79a6b']],'分析、観察、図、緻密、整理整頓'],
+['美しくつり合いをとる人','人と人の間に立って、ちょうどよいバランスと美しさを見つけること','美しさの感覚と、人との間合いを磨いてくれる知識','ファッション、美容、芸術',[['ピンク','#f2a0b5'],['ローズピンク','#dc6287'],['緑','#4f8a4b']],'バランス、交渉、分かち合う、価値、公平'],
+['本質を見抜く人','表からは見えない真実を、とことん深く知ろうとすること','隠れていたことや、ふだん語られにくいことを解き明かしてくれる知識','精神世界、占い、お金、性、宗教',[['深い紅','#8f1d2c'],['赤紫','#96305f'],['黒','#2b2526']],'神秘、研究、秘密、共鳴、深い愛'],
+['遠くへ旅する人','新しい刺激を求めて、自分の世界を広げていくこと','挑戦する気持ちを高め、足どりを軽くしてくれる知識','語学、海外、文化人類学、哲学',[['スカイブルー','#6fc0ea'],['紫','#7d5aa6']],'移動、自由、向上心、好きなこと、わくわく'],
+['こつこつ築き上げる人','誠実に努力を重ね、受け継いだものを守り育てること','淡々と続ける力と、長く受け継がれてきた知恵','トレーニング、習慣、経営、古典、文庫',[['濃い緑','#2f5d43'],['黒','#2b2526'],['茶','#8a5a3a']],'努力と成長、続ける、歴史、人生の目的、茶道や剣道などの「道」'],
+['独自の世界をつくる人','人と違う発想を大切にして、まだない未来を描くこと','時代の先を見せてくれる、新しい考え方や技術の知識','コンピューター、理学、工学、時代予測',[['メタリック','linear-gradient(135deg,#8f979f,#f2f4f6 50%,#8f979f)'],['蛍光ブルー','#1fb6ff']],'先端、独自性、ビジョン、論理的、イノベーション'],
+['深く感じて寄り添う人','人に心を寄せながら、ひらめきと想像の力を生かすこと','物語や音に深くひたり、ひらめきを受けとれる知識','宗教、芸術、音楽、ファンタジー、ライトノベル',[['青','#2f6fbf'],['マリンブルー','#1b5080']],'ひらめき、想像、深いつながり、理想、光、眠り']];
 const KEY=['はじめる勇気','心地よさを味わう力','言葉と好奇心','大切な人を守る気持ち','自分を表す喜び','整えて続ける力','人とのつり合い','深く向き合う力','遠くを目指す心','積み上げる力','自由な発想','受けとめて癒やす力'];
 const CAT=['体の健康','心の健康','社会との向き合い方'],CS=['体','心','社会'];
 const MOOD={L:['くすっと笑いたい','くすっと笑ってほしい'],C:['じんわり泣きたい','じんわり泣いてほしい'],H:['ほっと癒やされたい','ほっと癒やされてほしい'],U:['前を向きたい','前を向いてほしい'],I:['なるほどと思いたい','なるほどと思ってほしい']};
@@ -131,7 +148,7 @@ const BORN=[.6,.6,.2,.3,0,.2,.2],NOWW=[.3,1.2,.2,.2,.2,.4,.2],LEAD=1.3;
 const lon=(b,t)=>b==='Sun'?Astronomy.SunPosition(t).elon:b==='Moon'?Astronomy.EclipticGeoMoon(t).lon:Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon;
 const read=t=>{const L=BODY.map(b=>lon(b,t)),a=t.AddDays(-.5),z=t.AddDays(.5);return{lon:L,sign:L.map(x=>Math.floor(mod(x,360)/30)),back:BODY.map((b,i)=>i>1&&mod(lon(b,z)-lon(b,a)+180,360)<180),phase:Astronomy.MoonPhase(t)}};
 const sky=(y,m,d,time)=>{const at=(h,n)=>Astronomy.MakeTime(new Date(Date.UTC(y,m-1,d,h-9,n))),[h,n]=time?time.split(':').map(Number):[12,0],s=t=>Math.floor(mod(lon('Moon',t),360)/30);
- return{...read(at(h,n)),moonEdge:!time&&s(at(0,0))!==s(at(23,59))}};
+ return{...read(at(h,n)),moonEdge:!time&&s(at(0,0))!==s(at(23,59)),sunEdge:!time&&read(at(0,0)).sign[0]!==read(at(23,59)).sign[0]}};
 const nowSky=()=>{try{return read(Astronomy.MakeTime(new Date()))}catch{return null}};
 /* 円盤の上の本の位置（度）。計算にも同じ位置を使う */
 const place=n=>{const by=Array.from({length:12},()=>[]),P=[];for(let i=0;i<n;i++)by[BOOKS[i][5]].push([i*7919%n,i]);by.forEach((a,s)=>a.sort((x,y)=>x[0]-y[0]).forEach(([,i],k)=>P[i]=s*30+1.8+(k+.5)*26.4/a.length));return P};
@@ -210,7 +227,7 @@ const today=()=>{const n=S.now;if(!n)return'';const D=d=>new Intl.DateTimeFormat
 const skyTable=()=>{const g=S.sky,n=S.now,c=(k,i)=>`${SIGN[k.sign[i]]}座 ${Math.floor(mod(k.lon[i],30))}度${i>1?(k.back[i]?' <b>逆行</b>':' <span>順行</span>'):''}`;if(!g&&!n)return'';return`<table><thead><tr><th scope="col">天体</th>${g?'<th scope="col">生まれた日</th>':''}${n?'<th scope="col">今日</th>':''}</tr></thead><tbody>${PN.map((x,i)=>`<tr><th scope="row">${x}</th>${g?`<td>${c(g,i)}</td>`:''}${n?`<td>${c(n,i)}</td>`:''}</tr>`).join('')}</tbody></table>`};
 const how=(s,b)=>{const a=asp(s,b[5]);return a===3?'同じ星座':a===1?'向かい合って補い合う'+SIGN[b[5]]+'座':'相性のよい'+SIGN[b[5]]+'座'};
 function reasons(i){const b=BOOKS[i],r=[],n=S.now,top=(k,W)=>W.map((w,p)=>[asp(k.sign[p],b[5])?rel(k,p,i,S)*w:0,p]).sort((x,y)=>y[0]-x[0])[0];
- if(S.sky){const W=[...BORN];W[RULE[b[4]]]+=LEAD;const[v,p]=top(S.sky,W);if(v)r.push(`${you()?'その人':'あなた'}の${PN[p]}は${SIGN[S.sky.sign[p]]}座。${how(S.sky.sign[p],b)}の「${KEY[b[5]]}」に近い本です`)}
+ if(S.sky){const s=S.sky.sign[0];r.push(`${you()?'その人':'あなた'}の<b>太陽は${SIGN[s]}座</b>。${SUN[s][1]}が、人生のテーマになりやすいです。${SUN[s][2]}が、生きるうえで役に立ちやすいでしょう`);const W=[...BORN];W[RULE[b[4]]]+=LEAD;const[v,p]=top(S.sky,W);if(v)r.push(`${p?`${you()?'その人':'あなた'}の${PN[p]}は${SIGN[S.sky.sign[p]]}座。`:'この本は、その太陽と'}${how(S.sky.sign[p],b)}の「${KEY[b[5]]}」に近い本です`)}
  if(n){const[v,p]=top(n,NOWW.map((w,p)=>n.back[p]?w/2:w));if(v)r.push(`今日の${PN[p]}は${SIGN[n.sign[p]]}座${p>1?(n.back[p]?'で逆行中':'を順行中'):''}。${S.sky?'この本を後押ししています':`${how(n.sign[p],b)}の「${KEY[b[5]]}」に近い本です`}`);
   if(wax(n)&&/[UI]/.test(b[6]))r.push('月が満ちていく時期なので、学びや前進の本を後押ししました');else if(!wax(n)&&/[HLC]/.test(b[6]))r.push('月が欠けていく時期なので、心と体をゆるめる本を後押ししました')}
  if(b[6].includes(S.mood))r.push(`「${ml(S.mood)}」に合う本です`);if(b[7]===S.door)r.push(S.door?'悩みに、少し違う角度から触れられます':'悩みに、まっすぐ向き合えます');return r}
@@ -227,12 +244,13 @@ function finish(f){S.now=nowSky();S.out=pick(S);S.msg=null;S.seen=[...new Set([.
  $('ask').hidden=$('res').hidden=$('more').hidden=true;$('wait').hidden=false;$('wait').focus({preventScroll:true});clearTimeout(rest);rest=setTimeout(()=>draw(1),2200)}
 let rest;const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,hour=new Date().getHours();
 
+const sunBox=g=>{const s=g.sign[0],x=SUN[s],w=you()?'その人':'あなた';return`<section id="sun"><h2>${w}の人生のテーマ</h2><div class="sun"><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="25" fill="${EL[s%4]}"/>${ZOD[s]}</svg><div><p class="small" style="margin:0">${w}の太陽</p><p class="big">${SIGN[s]}座</p><p style="margin:4px 0 0">${x[0]}</p></div></div><p>${x[1]}が、人生のテーマになりやすいです。</p><dl><div><dt>役に立ちやすい本の分野</dt><dd>${x[3]}</dd></div><div><dt>手に取りたい表紙の色</dt><dd>${x[4].map(c=>`<span class="sw"><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</dd></div><div><dt>気にとめたい言葉</dt><dd>${x[5]}</dd></div></dl><p class="small" style="margin:16px 0 0">${g.sunEdge?'この日は太陽が星座を移る日です。生まれた時刻を入れると、太陽の星座が正確になります。':''}今回の1冊は、ほかの星や今の気分も合わせて選んでいます。分野や色は、本屋さんで次の本を探すときのヒントにしてください。『星のビブリオ占い』（星尾夜見）を参考にしました。</p></section>`};
 function result(f){const[a,...o]=S.out,b=BOOKS[a],g=S.sky;if(S.msg==null)S.msg=message(b);
  $('res').innerHTML=`<p style="margin:0 0 6px;font-weight:700">${you()?'教えていただきありがとうございます！その人に贈る、運命の1冊です。':'教えていただきありがとうございます！あなたの運命の1冊です。'}</p><div class="one">${cover(b,'main')}<div><span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h2 class="title" id="rt" tabindex="-1">${b[0]}</h2><p class="small">${b[1]}／サンマーク出版</p>${b[8]?`<p>${b[8]}です。</p>`:''}</div></div><h3>選ばれた理由</h3><ul>${reasons(a).map(r=>`<li>${r}</li>`).join('')}</ul>
  <div class="row">${link(b,!store(b)?'公式ストアで著者の本を見る':you()?'公式ストアで贈る':b[3]?'公式ストアで試し読み':'公式ストアで見る','pri')}<button id="jump">もう一度診断する</button></div>${you()&&store(b)?'<p class="small" style="margin:10px 0 0">商品ページの「この本を贈る」から、ギフトコードを購入できます。</p>':''}`;
  let nc=S.cat,nm=S.mood,na=S.all;
  $('more').innerHTML=`<div class="in">
- <section><h2>体、心、社会から1冊ずつ</h2><div class="three">${S.out.slice().sort((x,y)=>BOOKS[x][4]-BOOKS[y][4]).map(i=>{const x=BOOKS[i];return`<div>${cover(x)}<br><span class="pill" style="background:var(--c${x[4]})">${CAT[x[4]]}</span><h3><a href="${url(x)}" target="_blank" rel="noopener">${x[0]}</a></h3><p class="small">${x[1]}</p><p>${x[8]?x[8]+'です。':''}${i===a?'<b>今回の1冊です。</b>':''}</p></div>`}).join('')}</div></section>
+ ${g?sunBox(g):''}<section><h2>体、心、社会から1冊ずつ</h2><div class="three">${S.out.slice().sort((x,y)=>BOOKS[x][4]-BOOKS[y][4]).map(i=>{const x=BOOKS[i];return`<div>${cover(x)}<br><span class="pill" style="background:var(--c${x[4]})">${CAT[x[4]]}</span><h3><a href="${url(x)}" target="_blank" rel="noopener">${x[0]}</a></h3><p class="small">${x[1]}</p><p>${x[8]?x[8]+'です。':''}${i===a?'<b>今回の1冊です。</b>':''}</p></div>`}).join('')}</div></section>
  ${g?`<section><h2>${you()?'その人':'あなた'}が生まれた日の星</h2><div class="three">${[[0,'生き方、社会との向き合い方'],[1,'心が安らぐこと'],[4,'体を動かす力']].map(([p,t])=>`<div><p class="small" style="margin:0">${PN[p]}：${t}</p><p class="big">${SIGN[g.sign[p]]}座</p><p>${KEY[g.sign[p]]}</p></div>`).join('')}</div>${g.moonEdge?'<p class="small">この日は月が星座を移る日です。生まれた時刻を入れると、月の星座が正確になります。</p>':''}</section>`:''}
  <section><h2>今日の空と、星の動き</h2>${S.now?`<div class="moon">${moonPic(S.now.phase)}<div><p class="big">${phn(S.now.phase)}（${SIGN[S.now.sign[1]]}座）</p><p>${today()}</p></div></div>`:''}${skyTable()}<p class="small" style="margin:12px 0 0">逆行は、地球から見て星が後ろに進むように見える時期です。天王星、海王星、冥王星は動きが遅く、同じ世代でほぼ共通のため、診断の計算には入れていません。</p></section>
  <section id="again"><h2>気分を変えて、もう一度</h2><p>${g?'生年月日はそのままで、':''}気になる分野と気分を選び直せます。一度出た本は、しばらく出ません。</p>
