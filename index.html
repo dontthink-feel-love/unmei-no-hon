@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>魂が選ぶ一冊診断</title>
-<meta name="claude:search" content="生年月日から天体の位置を計算し、今の気分や気になる分野と合わせて、100冊または全作品1,246冊の本から1冊を選ぶ診断サイト。「あなたの知りたいことは？」に悩みを言葉で入れて、近い本を探すこともできる。大切な人へ贈る1冊の診断、選び直しもできる。水色の空からクリーム色の日なたへ続く画面に、星座と惑星の絵が並ぶホロスコープ。本占い、ブックレコメンド、book horoscope quiz。">
+<meta name="claude:search" content="生年月日から天体の位置を計算し、今の気分や気になる分野と合わせて、厳選100冊または全作品1,246冊の本から1冊を選ぶ診断サイト。「あなたの知りたいことは？」に悩みを言葉で入れて、近い本を探すこともできる。大切な人へ贈る1冊の診断、選び直しもできる。水色の空からクリーム色の日なたへ続く画面に、星座と惑星の絵が並ぶホロスコープ。本占い、ブックレコメンド、book horoscope quiz。">
 <meta name="robots" content="noindex">
 <meta name="description" content="生まれた日の星と、今日の空と、今の気分から、あなたの運命の1冊を選びます。">
 <meta property="og:title" content="魂が選ぶ一冊診断">
@@ -61,6 +61,7 @@ section{padding-block:40px}#more>.in>section+section{border-top:2px solid var(--
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .big{font-size:22px;font-weight:900;line-height:1.35;margin:0}
+.ten{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ten li{background:var(--paper);border-radius:20px;padding:14px 18px;box-shadow:var(--lift);display:flex;gap:14px;align-items:center;margin:0}.ten svg{width:52px;flex:none}.fit{display:inline-block;font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:14px;padding:0 10px;margin-left:8px;vertical-align:3px}.fit.hi{border-color:var(--hot);color:var(--hot)}
 .sun{display:flex;gap:18px;align-items:center;margin-bottom:14px}.sun svg{width:92px;flex:none}#sun dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}#sun dl div{background:var(--paper);border-radius:20px;padding:16px 20px;box-shadow:var(--lift)}#sun dt{font-size:14px;font-weight:700;margin-bottom:4px}#sun dd{margin:0}.sw{display:inline-flex;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #0003}
 .white{background:var(--peach)}.sky{background:#d8effa}
 #ask2 section{padding-top:20px}#ask2{background:linear-gradient(#ffd9a6,var(--peach))}
@@ -77,7 +78,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:22px}#list p{margin:0}
 #find{flex:1 1 200px}
 footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
-@media(max-width:800px){.top{grid-template:"head" "art" "panel"/minmax(0,1fr);min-height:0;padding-block:20px 28px}.art{margin-bottom:14px}#wheel{max-width:min(420px,100%)}.going #wheel{max-width:270px}.going #cap,.going .key,.going #lead{display:none}.res{grid-template:"head" "panel" "art"/minmax(0,1fr)}.res .art{margin:24px 0 0}.two,.three,ol.steps,#list,#hits,#sun dl{grid-template-columns:minmax(0,1fr)}.cloud{width:170px}}
+@media(max-width:800px){.top{grid-template:"head" "art" "panel"/minmax(0,1fr);min-height:0;padding-block:20px 28px}.art{margin-bottom:14px}#wheel{max-width:min(420px,100%)}.going #wheel{max-width:270px}.going #cap,.going .key,.going #lead{display:none}.res{grid-template:"head" "panel" "art"/minmax(0,1fr)}.res .art{margin:24px 0 0}.two,.three,ol.steps,#list,#hits,#sun dl,.ten{grid-template-columns:minmax(0,1fr)}.cloud{width:170px}}
 @media(max-width:480px){.one{display:block;text-align:left}.cov.main{width:170px;display:flex;margin-inline:auto}#wish{display:grid}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -104,12 +105,12 @@ footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
 <div id="more" hidden></div>
 <section class="in" id="maker"><h2>製作者の思い</h2><p>この診断は、自分がふらっと本屋に立ち寄ったときに、ちょうど根本から悩んでいた生きづらさの解釈を変えてくれるような、運命の本に出会った経験から、一人でも多くの人がいい気分で今を生きられるヒントを得られたらと思い、作りました。</p></section>
 <div class="sky"><section class="in" id="how"><h2>星と気分で、こう選んでいます</h2><div class="three">
-<div><h3>1. 生まれた日の星を見る</h3><p>「魂の設計図」といわれる西洋占星術の考え方をもとに、生まれた日の星の位置から本を選びます。例えば、太陽は自分の人生のテーマになりやすい本、月は心が安らぐ本、火星は体を動かす力になる本を選ぶ手がかりです。</p></div>
+<div><h3>1. 生まれた日の星を見る</h3><p>「魂の設計図」といわれる西洋占星術の考え方をもとに、生まれた日の、太陽から冥王星まで10の星すべての位置から本を選びます。例えば、太陽は自分の人生のテーマになりやすい本、月は心が安らぐ本、火星は体を動かす力になる本を選ぶ手がかりです。</p></div>
 <div><h3>2. 今日の空を重ねる</h3><p>今日の星の位置も合わせて見ます。逆行中（後ろに進むように見える時期）の星は、影響をひかえめにしています。月が満ちる間は学ぶ本や前を向く本、欠ける間は休む本や笑える本が少し出やすくなります。水星の逆行中は、違う角度から気持ちに触れる本が出やすくなります。</p></div>
-<div><h3>3. 気分と合わせて1冊にする</h3><p>選んだ気分に合う本の中から、星の相性がいちばん高い本を選びます。空は毎日動くので、同じ答えでも日によって結果が変わることがあります。</p></div></div>
-<h3 style="margin-top:22px">言葉で探すとき</h3><p>「あなたの知りたいことは？」では、入れた言葉と、意味の近い言葉を、書名と紹介文から探します。近さが同じくらいの本は、今日の空と相性のよい順に並びます。</p><h3>2つの本棚</h3><p>100冊の本棚は、ミリオンセラーや話題作から選んだ本です。全作品の本棚は、公式ストアに載っていた1,245冊を中心にした1,246冊です。どの本も、公式ストアなどの説明文を読んで星座と気分を割り当て、紹介文を書きました。ストアにない絶版の本などは入っていません。</p><p>病気や死別、事件などを扱う58冊は、思いがけず届くとつらい場合があるため、診断では選ばず、一覧にだけ載せています。</p>
+<div><h3>3. 気分と合わせて1冊にする</h3><p>選んだ気分に合う本の中から、10の星との相性がいちばん高い本を選びます。同じ星座の人に同じ本ばかり出ないように、出やすい本と出にくい本の差もならしています。空は毎日動くので、同じ答えでも日によって結果が変わることがあります。</p></div></div>
+<h3 style="margin-top:22px">言葉で探すとき</h3><p>「あなたの知りたいことは？」では、入れた言葉と、意味の近い言葉を、書名と紹介文から探します。近さが同じくらいの本は、今日の空と相性のよい順に並びます。</p><h3>2つの本棚</h3><p>「厳選100冊」の本棚は、ミリオンセラーや話題作から選んだ本です。全作品の本棚は、公式ストアに載っていた1,245冊を中心にした1,246冊です。どの本も、公式ストアなどの説明文を読んで星座と気分を割り当て、紹介文を書きました。ストアにない絶版の本などは入っていません。</p><p>病気や死別、事件などを扱う58冊は、思いがけず届くとつらい場合があるため、診断では選ばず、一覧にだけ載せています。</p>
 <p class="small" style="margin:18px 0 0">星座で本を選ぶこと、新月や満月、水星逆行に合わせて読むことは、『星のビブリオ占い』（星尾夜見）の公開されている紹介文と目次を参考にしました。計算と本の割り当てはこのサイト独自のもので、同書の診断結果とは異なります。占いは楽しみとしてお使いください。</p></section></div>
-<section class="in" id="books"><h2>本棚の一覧</h2><div class="row" id="lp" style="margin:0 0 14px"></div><p>100冊の本棚は、ミリオンセラー、公式の累計ランキング、50周年のロングセラー紹介、話題作などから、このサイトが選びました。</p>
+<section class="in" id="books"><h2>本棚の一覧</h2><div class="row" id="lp" style="margin:0 0 14px"></div><p>「厳選100冊」の本棚は、ミリオンセラー、公式の累計ランキング、50周年のロングセラー紹介、話題作などから、このサイトが選びました。</p>
 <div class="row" id="tabs"></div><div class="row"><input id="find" type="search" placeholder="書名や著者で探す" aria-label="書名や著者で探す"><span id="cnt" role="status"></span></div><div id="list"></div><div class="row"><button id="next">もっと見る</button></div></section>
 <footer><div class="in"><p>ここまで見てくれて、ありがとうございます。</p><p>このサイトは個人で制作したもので、サンマーク出版様とは関係ありません。公式から差し止めのご要請をいただいた場合は、直ちに公開を停止いたします。本の紹介文はこのサイトのために書いたもので、出版社の文章ではありません。</p><p>表紙画像の出典：<a href="https://bookstore.sunmark.co.jp/" target="_blank" rel="noopener">本とTREE BOOK STORE（サンマーク出版）</a>。</p><p style="margin:0">健康の本は、治療の代わりにはなりません。体や心がつらいときは、医療機関や身近な人にも相談してください。</p></div></footer>
 <script src="astronomy.js"></script><script src="books.js"></script><script src="books-all.js"></script>
@@ -142,8 +143,8 @@ const KEY=['はじめる勇気','心地よさを味わう力','言葉と好奇�
 const CAT=['体の健康','心の健康','社会との向き合い方'],CS=['体','心','社会'];
 const MOOD={L:['くすっと笑いたい','くすっと笑ってほしい'],C:['じんわり泣きたい','じんわり泣いてほしい'],H:['ほっと癒やされたい','ほっと癒やされてほしい'],U:['前を向きたい','前を向いてほしい'],I:['なるほどと思いたい','なるほどと思ってほしい']};
 const BODY=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'],PN=['太陽','月','水星','金星','火星','木星','土星','天王星','海王星','冥王星'],RULE=[4,1,0];
-/* 重み。BORN=生まれた日の星、NOWW=今日の星。天王星より遠い星は動きが遅く、同じ世代で共通なので表示だけ */
-const BORN=[.6,.6,.2,.3,0,.2,.2],NOWW=[.3,1.2,.2,.2,.2,.4,.2],LEAD=1.3;
+/* 重み。BORN=生まれた日の10天体、NOWW=今日の10天体。天王星より遠い星は同じ世代でほぼ共通なので軽め。LEADは分野ごとの主役の星（体は火星、心は月、社会は太陽）への上乗せ */
+const BORN=[.8,1,.4,.4,1,.8,.7,.3,.3,.3],NOWW=[.15,.6,.15,.15,.15,.2,.15,.05,.05,.05],LEAD=.2;
 /* 天体の黄経（度） */
 const lon=(b,t)=>b==='Sun'?Astronomy.SunPosition(t).elon:b==='Moon'?Astronomy.EclipticGeoMoon(t).lon:Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon;
 const read=t=>{const L=BODY.map(b=>lon(b,t)),a=t.AddDays(-.5),z=t.AddDays(.5);return{lon:L,sign:L.map(x=>Math.floor(mod(x,360)/30)),back:BODY.map((b,i)=>i>1&&mod(lon(b,z)-lon(b,a)+180,360)<180),phase:Astronomy.MoonPhase(t)}};
@@ -155,16 +156,24 @@ const place=n=>{const by=Array.from({length:12},()=>[]),P=[];for(let i=0;i<n;i++
 const POS=[place(100),place(BOOKS.length)];
 /* 星座どうしの角度による相性。同じ星座3、120度2、60度1.2、向かい合う180度1 */
 const asp=(a,b)=>{const d=mod(a-b,12),k=Math.min(d,12-d);return[3,0,1.2,0,2,0,1][k]};
-/* 度数がぴったりの角度（0、60、120度）に近いほど、最大1を足す */
-const near=(a,b)=>{const d=Math.abs(mod(a-b+180,360)-180);return Math.max(0,1-Math.min(d,Math.abs(d-60),Math.abs(d-120))/12)};
+/* 度数がぴったりの角度（0、60、120度）に近いほど、最大2.5を足す */
+const near=(a,b)=>{const d=Math.abs(mod(a-b+180,360)-180);return Math.max(0,1-Math.min(d,Math.abs(d-60),Math.abs(d-120))/12)*2.5};
 const rel=(sk,p,i,S)=>asp(sk.sign[p],BOOKS[i][5])+near(sk.lon[p],POS[+!!S.all][i]);
 const wax=n=>n.phase<180;
-const score=(i,S)=>{const b=BOOKS[i],n=S.now;let v=0;
- if(S.sky){BORN.forEach((w,p)=>w&&(v+=rel(S.sky,p,i,S)*w));v+=rel(S.sky,RULE[b[4]],i,S)*LEAD}
- if(n){NOWW.forEach((w,p)=>v+=rel(n,p,i,S)*w*(n.back[p]?.5:1));if(wax(n)?/[UI]/.test(b[6]):/[HLC]/.test(b[6]))v+=.6;if(n.back[2]&&b[7])v+=.6}
- return v+(S.mood&&b[6].includes(S.mood)?30:0)+(S.door!=null&&b[7]===S.door?2:0)};
+const natal=(sk,i,S)=>{let v=rel(sk,RULE[BOOKS[i][4]],i,S)*LEAD;for(let p=0;p<10;p++)v+=rel(sk,p,i,S)*BORN[p];return v};
+/* 偏りの調整。1955〜2010年の生年月日240件（10天体の黄経を36進2桁で並べたもの）で試し、同じ本ばかりにならないよう、出すぎる本の点を下げ、出にくい本の点を上げる */
+const REF='7r007v6j9p386c385s427u698c780l1k7n7j7s687u997y6q914b064z6j4s7x5f8f7v9q2r1x8y8j747y88827c8h59596m7b5o7z1i7p6w7e787s3w624b817e857z7y659384826l830k7t7i6w82225m6u548463888n7f6y3z9h8u7f869t7w856d8x6u787m61872n7l7m4x1a984k6d4m898f7y8s5q9u0r8n8d6x8b217p8b3e2f4569755g8c0w8o9a6s456o3c5u448e0q7s8y1o3l8a7t7w6e8f3w7v8f9z5y0w586o4x8h9z7u9j0o4o2p978o798i2s7y929d6t5y6w7g5t8k2s909v2i828440654d8l1x819o8t7n9r8d876q8n5e91987p9p2v5w6z598p0w839z8a8i4q9q8z7k8q44939t750n7h7h7r668r7d949c5r399w4t6i4q8u3d95036j1p1i8w8i728u5z979x4h4d4w6j7a5l8w638h8e7m5v7b3l5y478y5k9c072q5e8x82816j8z8b8w030v7j1n5i6t51914b9e801m6c3i9f8t7e937w900b0a8e6l757k5y936q8d7u3m9o8r49694h966i93839p990h8l8c6v979v8p0e8k1h3o65735d98918q7z0q326f365s419b8v8t87802i837q7v6b9b888t8i06460a4y6k4r9e838w887e3m2a958n779f0w8o8a5i645l6s7e5q9g0l9v8n8h7h7x3u634a9i018r8c3s729k8a866o9k3a948e1r952f5r6x569k8o8t8w2i7y4a9o8y7i9n2b978h1401787e7p639o1l009f4o1f9e4i6d4k9p1299910k0y178u8h709q47078l9f3b4f6e785i9t419n9l1l4x723f5w449t320a968v4d8q7z806g9w329p08115y10576o4w9x2j0d9u8a5g329d8s7c9y5m089b6k7s69717j5v004x9e0c9c948k43674e024q0d9z4u8p098j8b6t023s9h0z8r012u5v6z58053m0g0n3d9l509x937n066m9y041x1q7v7n7u68076d9g145u36034r6i4o0a67020s1e2p1y938m750a559i1k42474s6j7a5k0c8r04192d6p7o3o60480e889r0w9r669d88856l0f7c071p1t7p1r5g6t500g6t9t1i96773u9m8x7g0i0h9r127n9g6x7a7n600j9a121t080t974c6b4i0l939u1n620d0y8s8g6y0n8x160c9o1p3l64735c0o1r0w1x8b3x6p3a5t420p170n1r2p3f8i7v7y6d0r17120d744x0s506m4s0s0b0q20254f2p9b8r7a0u9u159l53605i6r7e5p0v350l0e358h8b3x644b0x2l1h240m7z018g896q0y1x0n9p2k9g2i5p6x54101r1l00038z4l9v927l11120q06220d787e7p62134b0e9u132g9v4l6f4l143s1d037g211p908k72163c0h0c0k3d4d6d785h186u0k9z9b5o7c3j5x4519690y063f559584836i1a5k0o0h8e6r1i5a6q4x1c5011062w673h9k8v7e1d4h0r136f7u66707j5u1e7g1n0l3v088y47684f1h790s0b1g9r0r8o8e6v1h6l1q173a15395y71591j9q240r2c376b365q401l5r1t1w2t217v7m7u671m92271d1v420k4v6j4q1n8i150z8s3n2g988p771p7z2c211e50536l7c5l1p0z1w1h087j7z3t61491s762f2o0v609h88856k1t9x21269j8o295j6u511v9d291r3m83489s907i1w99242s849p6u787n5z1y2f1l2b4n1x9m4g6c4j1z7u28385o0p158s8g6x211i1o2x402r4067755e224h1e2f314s6y3g5u4423031s3d3i3l8i7u7y6c253q1i322m5q1a546n4u27372f2p9y58379g8t7b282l1l3h266s5s6u7g5q295n2137159i8n43654d2b1p1o251p7x068g896p2c4n243l0j0j305s6y562e4i223g4b014y00947m2f3m27279m1h7h7h7r642h72323q5i3h0b4q6g4o2i2r2a19782d1v908k712j5u36274q4a4r6g795i2k95363u3q6h7l3q5y482n57391e48559682826h2n7r39293b7l215e6r4z2q453c1v3s633m9k8v7d2r783e1i2w8r6f737k5v2s012y2a1y1c9a4c694h2t613g1z2g9x0w8n8d6t2v9p331n1f283r61715b2w222g2b9l456k3d5r422y8a36240r33847p7v692z1m2l1r6p4z11506k4s317e392r9e3w2m988o75330k2q2a5j5u5g6o7c5o343t2l1w4f8f8840624c369w2t2w4x6t9u8a866l372n2o2e409n2s5n6v54388h2w3j4g7y4c9s8z7h391t2q303l0s737b7o613b583k2j2q2z9z4n6d4m3c0e2t3o361s1m8v8h6y3e413n36283s4h6a765g3f3e41473y4y6v3j5t453h2t3q3t1o4k8r7x7z6e3i5w493a8v6k1s5a6o4x3k2d3t4g0w5d3e9f8s7a3l4z4c3x6f7m636x7h5t3n4r3t4u259h8j45644e3o484f4l5o8t0k8i8a6q3p7d49434o1m3j5x6z593r2z4i5055035100937l3t6f4e4q4a2k7q7j7s663t9e3w473e4g0p4x6h4r3w5j4h553v3e2e938l723x8e414u2z58566k7a5m3y833j4l4m6h7i3t5y49407x465a2i619g85836j410q3n500w8g2j5k6s52436n493z1w6y449n8w7e449y3q5e7u9q6r767l5y46944n2w2x1j974f694j478l3t406i0y1b8q8e6v49293w5j5e3a4966735e491250309r4g6k3g5s444c0w3z404y438d7s7w6b4d0p543e755812526k4u4f0541354j4u359a8p774g2w50423p6q5u6t7e5r4i30503j5c898543634e4i245339397p058d876o4k5h5a43210n3b5t6x584m13563s2q8u4t9u907i4n4b5d3e0a1t7e7f7p644o3m4q493n399w4p6d4o4r3g5h3x7k2t228x8i704r66563i644q4z6g775k4t684e4f1m5v773q5x484w625c425o5i9080806h4w524h528o6p1u5c6o4z4y4v5f4p596a3w9i8t7c508350474e8j6i727i5x51794s58620g8t4d674i526p534t3y9r0w8l8b6t546e4u5v5m1p3p5z6z5b55975s5c4q3y6c3d5r4357904s4z1z3k807n7t6a578e5u5z4b4r0n506i4t5a894v5m964d2u958m755b1255536y665n6p7c5q5c0r5z642p7e7u40614d5e07585r6e6z9p88846m5g9r636o108e2m5n6t545h8u5a6d5y7w4m9p8x7g5j2j665w520p747b7n635k1r5v6t6v2j9h4n6c4n5m18696i4n1y1o8s8f6y5n0y5y6g6c3i4f69745g5p455l6y5g5f6z3n5w475p376a6n30518n7w7y6f5s3a5o6j51661e5a6n4y5u326g751d5t3m9d8q7a5v1x5r4l4l6z606v7f5t5x5h5g6l3j988h4a664h5y4y6779788o0f8g896s604a5i4p2k0h3e5x6y5a613r6a5y6q9u5b9x917l623h5l529z1r7g7g7p66646g604t7q48064x6h4s666a605z5d3s2g908k74665d62567551556j785m688x6v4y666u7l3w614b6a8e5s603u6h9b84826l6b7j6y5c5q7o275k6s536d705u532u794d9k8v7f6f71715z5a8l6n747j5z6f9g6w5g4a1e944k6b4m6i986f58850q168p8d6x6j9470633j2n4666735f6k1v6o5m9s4w6s3i5v466m7r736r1v3p837p7u6c6o1e6s698p5p0x576m4x6p0i7b5u615b39988o796r9z6v6w816h5t6s7d5s6t3o6j6f6y8f8846654g6u9a6x7j7g7a9o89856o6w2g6m726h9f305u6x586y1v7c6o3t8x539s8z7k6z1l6o7p600j7a7d7o65704g6g76503g9s4u6g4q734b746t942v1z8x8i73733j6i7t4d4f4w6g785l756x757c1b6d7e3s604a76286l8d385b8q7y7z6h785s777z9r761p5h6r5179586w7l6t6s419h8t7e7b4m7a8j8y7z6h727i5x7c7n7w837q098v4g6a4k7f427a8e8c8v0d8i8a6u7f6o7z8n781g3s64725d7h9w7r8968476l3d5t447j5z838h6r2o7w7n7t6a7k987t8s5q540i536l4v7m4s856c693t2c928l767o867y8k555z5l6q7d5q7o167j8w2r7v8141644e7r78816h486s9d87846n',born=[];for(let k=0;k<240;k++){const L=[];for(let p=0;p<10;p++)L.push(parseInt(REF.substr(k*20+p*2,2),36)+.5);born.push({lon:L,sign:L.map(x=>Math.floor(x/30))})}
+const EVEN={};
+const even=(S,cat)=>{const key=[+!!S.all,cat,S.mood,S.door].join();if(EVEN[key])return EVEN[key];
+ const P=[];for(let i=0;i<shelf(S);i++){const b=BOOKS[i];if(!b[9]&&(cat==null||b[4]===cat)&&b[6].includes(S.mood))P.push(i)}
+ const D=P.filter(i=>BOOKS[i][7]===S.door),U=D.length>7?D:P,n=U.length,t=Math.max(240/n,3),off=new Float64Array(n),F=born.map(k=>U.map(i=>natal(k,i,S)));
+ for(let r=0;r<60;r++){const c=new Float64Array(n);for(const f of F){let m=0,x=-1e9;for(let j=0;j<n;j++){const v=f[j]+off[j];if(v>x){x=v;m=j}}c[m]++}const e=.5*(1-r/62);for(let j=0;j<n;j++)off[j]-=e*(Math.min(c[j]/t,3)-1)}
+ const o={};U.forEach((i,j)=>o[i]=off[j]+15);return EVEN[key]=o};
+const score=(i,S)=>{const b=BOOKS[i],n=S.now;let v=S.sky?natal(S.sky,i,S):0;
+ if(n){NOWW.forEach((w,p)=>v+=rel(n,p,i,S)*w*(n.back[p]?.5:1));if(wax(n)?/[UI]/.test(b[6]):/[HLC]/.test(b[6]))v+=.2;if(n.back[2]&&b[7])v+=.2}
+ return v+(S.mood&&b[6].includes(S.mood)?60:0)+(S.door!=null&&b[7]===S.door?.6:0)};
 const shelf=S=>S.all?BOOKS.length:100;
-const rank=(S,cat)=>{const o=[];for(let i=0;i<shelf(S);i++)if(!BOOKS[i][9]&&(cat==null||BOOKS[i][4]===cat))o.push([score(i,S)-(S.seen.includes(i)?500:0),i]);return o.sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[1])};
+const rank=(S,cat)=>{const o=[],E=S.sky&&S.mood&&S.door!=null?even(S,cat):{};for(let i=0;i<shelf(S);i++)if(!BOOKS[i][9]&&(cat==null||BOOKS[i][4]===cat))o.push([score(i,S)+(E[i]||0)-(S.seen.includes(i)?500:0),i]);return o.sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[1])};
 const pick=S=>{const a=rank(S,S.cat)[0],o=[0,1,2].filter(c=>c!==BOOKS[a][4]).map(c=>rank({...S,seen:[...S.seen,a]},c)[0]);return[a,...o]};
 const moods=cat=>Object.keys(MOOD).filter(m=>cat!==0||m!=='C');
 /*TEST*/
@@ -205,7 +214,10 @@ const PLA=[
  c(0,0,11.500,'#ff9fb5')+ph('M-10-5q10 5 21-1','none','#ffc4d1',2.400)+face(0,1,3.800)+heart(8,-9,.95,'#e8436a'),
  c(0,0,11.500,'#ee6b48')+c(-5,-6,2.400,'#d4532f')+c(6,6,2.200,'#d4532f')+c(6,-6,1.500,'#d4532f')+face(0,0,3.800),
  c(0,0,12.500,'#f3c691')+ph('M-11-6H11M-12 7H12','none','#d99a62',2.800)+el(6,7,3.200,2,'#d9603a')+face(0,-.500,3.800),
- `<g transform="rotate(-16)">`+el(0,1,17.500,5,'none','stroke="#c9925a" stroke-width="3"')+c(0,0,10.500,'#ffdc9a')+ph('M-17.500 1a17.500 5 0 0 0 35 0','none','#e0ac6e',3)+`</g>`+face(0,-2.500,3.400)];
+ `<g transform="rotate(-16)">`+el(0,1,17.500,5,'none','stroke="#c9925a" stroke-width="3"')+c(0,0,10.500,'#ffdc9a')+ph('M-17.500 1a17.500 5 0 0 0 35 0','none','#e0ac6e',3)+`</g>`+face(0,-2.500,3.400),
+ ph('M0-17V17','none','#9fd6d2',2.4)+c(0,0,11.5,'#8fdcd6')+face(0,0,3.8),
+ c(0,0,11.5,'#6f9df0')+ph('M-10 5q5-3 10 0t10 0','none','#a9c6fa',2.2)+face(0,-1,3.8),
+ c(0,0,10,'#c9a58f')+heart(3,6,.8,'#ffe6d2')+face(0,-1.5,3.4)];
 /* 円盤の真ん中に置く、開いた本 */
 const BOOK=ph('M0-8Q-12-17-27-11V13Q-12 8 0 16Q12 8 27 13V-11Q12-17 0-8','#c2501a')+ph('M0-10Q-11-18-24-13V9Q-11 5 0 12z','#fffaf0')+ph('M0-10Q11-18 24-13V9Q11 5 0 12z','#ffefd2')+ph('M-19-7q7-2 14 2M-19-1q7-2 14 2M19-7q-7-2-14 2M19-1q-7-2-14 2','none','#e3b98c',1.800)+heart(0,-22,1.100,'#ff7a6b');
 /* 円盤。外から、本の日差し、12星座、天体、開いた本 */
@@ -214,11 +226,11 @@ const EL=['#ffcfb5','#ffe59c','#c6e7f7','#c4ebdf'];/* 火、地、風、水の�
 const wedge=(i)=>{const[a,b]=pt(i*30,189),[c,d]=pt(i*30+30,189),[e,f]=pt(i*30+30,118),[g,k]=pt(i*30,118);return`<path d="M${a} ${b}A189 189 0 0 0 ${c} ${d}L${e} ${f}A118 118 0 0 1 ${g} ${k}Z" fill="${EL[i%4]}" stroke="#fffdf8" stroke-width="3"/>`};
 function base(){const A=+S.all;if(drawn===A)return;drawn=A;$('wheel').classList.toggle('many',!!A);$('wheel').innerHTML=`<defs><radialGradient id="sg"><stop offset=".55" stop-color="#fff3b8"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient></defs><circle cx="230" cy="230" r="262" fill="url(#sg)"/>${POS[A].map((g,i)=>{const[a,b]=pt(g,194),[c,d]=pt(g,230);return`<line class="r" id="r${i}" x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--c${BOOKS[i][4]})"/>`}).join('')}<circle cx="230" cy="230" r="190" fill="#fffdf8"/>${SIGN.map((_,i)=>wedge(i)).join('')}${SIGN.map((n,i)=>{const[x,y]=pt(i*30+15,153);return`<g transform="translate(${x} ${y+9})">${ZOD[i]}</g><text x="${x}" y="${y-18}" font-size="12.5" stroke="${EL[i%4]}">${n}座</text>`}).join('')}<circle cx="230" cy="230" r="116" fill="#e6f5fc"/><circle cx="230" cy="230" r="31" fill="#fff1c9"/><g class="bob"><g transform="translate(230 233) scale(.72)">${BOOK}</g></g><g id="pl"></g>`}
 /* 近い天体どうしは絵が重ならないように少し離し、本当の位置は点で示す */
-const spread=L=>{const o=L.map((l,i)=>({l,i,d:l})).sort((a,b)=>a.l-b.l),n=o.length;for(let t=0;t<200;t++)for(let k=0;k<n;k++){const a=o[k],b=o[(k+1)%n],g=b.d-a.d+(k===n-1?360:0);if(g<21){a.d-=(21-g)/2;b.d+=(21-g)/2}}o.forEach((p,k)=>{const q=o[(k+n-1)%n];p.r=k&&q.r===92&&mod(p.d-q.d,360)<38||k===n-1&&o[0].r===92&&q.r===92&&mod(o[0].d-p.d,360)<38?55:92});return o};
+const spread=L=>{const o=L.map((l,i)=>({l,i,d:l})).sort((a,b)=>a.l-b.l),n=o.length;for(let t=0;t<200;t++)for(let k=0;k<n;k++){const a=o[k],b=o[(k+1)%n],g=b.d-a.d+(k===n-1?360:0);if(g<25){a.d-=(25-g)/2;b.d+=(25-g)/2}}o.forEach((p,k)=>{const q=o[(k+n-1)%n];p.r=k&&q.r===92&&mod(p.d-q.d,360)<38||k===n-1&&o[0].r===92&&q.r===92&&mod(o[0].d-p.d,360)<38?55:92});return o};
 function wheel(){base();const n=S.sky||S.mood||S.cat!=null||S.door!=null,N=shelf(S),R=rank({...S,seen:[]},S.out?null:S.cat),pos={},thin=S.all?.9:6;R.forEach((i,k)=>pos[i]=k/N*100);
  for(let i=0;i<N;i++){const e=$('r'+i),o=S.out,k=pos[i],w=o&&o[0]===i;e.style.strokeDasharray=(o?(w?36:o.includes(i)?28:8):!n?13+(i*37%14):k==null?3:k<12?34:k<35?20:9)+' 200';e.style.opacity=o?(o.includes(i)?1:.35):k==null?.3:.85;e.style.strokeWidth=w?13:o&&o.includes(i)?10:thin}
  const K=S.sky||S.now;$('cap').textContent=K?(S.sky?(you()?'その人':'あなた')+'が生まれた日の空':'今日の空')+'（点が本当の位置）':'';
- $('pl').innerHTML=K?spread(K.lon.slice(0,7)).map(({l,i,d,r})=>{const[x,y]=pt(d,r),[a,b]=pt(l,113),[e,f]=pt(d,r+8);return`<path d="M${a} ${b}L${e} ${f}" stroke="#4a2c20" stroke-width="1.2" opacity=".45"/><circle cx="${a}" cy="${b}" r="3" fill="#4a2c20"/><g transform="translate(${x} ${y+5}) scale(.86)">${PLA[i]}</g><text x="${x}" y="${y-14}" font-size="12" stroke="#e6f5fc">${PN[i]}</text>`}).join(''):''}
+ $('pl').innerHTML=K?spread(K.lon).map(({l,i,d,r})=>{const[x,y]=pt(d,r),[a,b]=pt(l,113),[e,f]=pt(d,r+8);return`<path d="M${a} ${b}L${e} ${f}" stroke="#4a2c20" stroke-width="1.2" opacity=".45"/><circle cx="${a}" cy="${b}" r="3" fill="#4a2c20"/><g transform="translate(${x} ${y+5}) scale(.72)">${PLA[i]}</g><text x="${x}" y="${y-11}" font-size="11.5" stroke="#e6f5fc">${PN[i]}</text>`}).join(''):''}
 /* 今日の空 */
 const PH=['新月のころ','満ちていく三日月','上弦の月','満月に向かう月','満月のころ','欠けはじめた月','下弦の月','新月に向かう月'],phn=p=>PH[Math.floor(mod(p+22.5,360)/45)];
 const moonPic=p=>{const k=Math.cos(p*Math.PI/180),w=p<180,rx=Math.abs(k)*46;return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#2a1a2e" stroke="var(--line)" stroke-width="3"/><path fill="#ffe58a" d="M50 4A46 46 0 0 ${w?1:0} 50 96A${rx} 46 0 0 ${(k>0)===w?0:1} 50 4"/></svg>`};
@@ -227,7 +239,7 @@ const today=()=>{const n=S.now;if(!n)return'';const D=d=>new Intl.DateTimeFormat
 const skyTable=()=>{const g=S.sky,n=S.now,c=(k,i)=>`${SIGN[k.sign[i]]}座 ${Math.floor(mod(k.lon[i],30))}度${i>1?(k.back[i]?' <b>逆行</b>':' <span>順行</span>'):''}`;if(!g&&!n)return'';return`<table><thead><tr><th scope="col">天体</th>${g?'<th scope="col">生まれた日</th>':''}${n?'<th scope="col">今日</th>':''}</tr></thead><tbody>${PN.map((x,i)=>`<tr><th scope="row">${x}</th>${g?`<td>${c(g,i)}</td>`:''}${n?`<td>${c(n,i)}</td>`:''}</tr>`).join('')}</tbody></table>`};
 const how=(s,b)=>{const a=asp(s,b[5]);return a===3?'同じ星座':a===1?'向かい合って補い合う'+SIGN[b[5]]+'座':'相性のよい'+SIGN[b[5]]+'座'};
 function reasons(i){const b=BOOKS[i],r=[],n=S.now,top=(k,W)=>W.map((w,p)=>[asp(k.sign[p],b[5])?rel(k,p,i,S)*w:0,p]).sort((x,y)=>y[0]-x[0])[0];
- if(S.sky){const s=S.sky.sign[0];r.push(`${you()?'その人':'あなた'}の<b>太陽は${SIGN[s]}座</b>。${SUN[s][1]}が、人生のテーマになりやすいです。${SUN[s][2]}が、生きるうえで役に立ちやすいでしょう`);const W=[...BORN];W[RULE[b[4]]]+=LEAD;const[v,p]=top(S.sky,W);if(v)r.push(`${p?`${you()?'その人':'あなた'}の${PN[p]}は${SIGN[S.sky.sign[p]]}座。`:'この本は、その太陽と'}${how(S.sky.sign[p],b)}の「${KEY[b[5]]}」に近い本です`)}
+ if(S.sky){const s=S.sky.sign[0];r.push(`${you()?'その人':'あなた'}の<b>太陽は${SIGN[s]}座</b>。${SUN[s][1]}が、人生のテーマになりやすいです。${SUN[s][2]}が、生きるうえで役に立ちやすいでしょう`);const W=[...BORN];W[RULE[b[4]]]+=LEAD;const T=W.map((w,p)=>[asp(S.sky.sign[p],b[5])?rel(S.sky,p,i,S)*w:0,p]).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]),z=p=>`${PN[p]}（${SIGN[S.sky.sign[p]]}座）`;if(T.length)r.push(`10の星の中で、この本といちばん響き合ったのは<b>${z(T[0])}</b>。${how(S.sky.sign[T[0]],b)}の「${KEY[b[5]]}」に近い本です${T[1]!=null?`。${T.slice(1).map(z).join('と')}も後押ししています`:''}`)}
  if(n){const[v,p]=top(n,NOWW.map((w,p)=>n.back[p]?w/2:w));if(v)r.push(`今日の${PN[p]}は${SIGN[n.sign[p]]}座${p>1?(n.back[p]?'で逆行中':'を順行中'):''}。${S.sky?'この本を後押ししています':`${how(n.sign[p],b)}の「${KEY[b[5]]}」に近い本です`}`);
   if(wax(n)&&/[UI]/.test(b[6]))r.push('月が満ちていく時期なので、学びや前進の本を後押ししました');else if(!wax(n)&&/[HLC]/.test(b[6]))r.push('月が欠けていく時期なので、心と体をゆるめる本を後押ししました')}
  if(b[6].includes(S.mood))r.push(`「${ml(S.mood)}」に合う本です`);if(b[7]===S.door)r.push(S.door?'悩みに、少し違う角度から触れられます':'悩みに、まっすぐ向き合えます');return r}
@@ -236,7 +248,7 @@ const post=b=>`https://x.com/intent/post?text=${encodeURIComponent((you()?'大�
 function draw(f){const d=!!S.out;$('ask').hidden=d;$('wait').hidden=true;$('res').hidden=$('more').hidden=!d;$('top').classList.toggle('res',d);$('top').classList.toggle('going',!d&&S.i>0);wheel();if(d)return result(f);
  const q=Q[S.i];$('prog').innerHTML=Q.map((_,i)=>`<i class="${i<=S.i?'on':''}"></i>`).join('');$('q').textContent=you()&&q.y||q.q;$('pool').hidden=S.i>0;pools($('pool'));$('sub').textContent=q.sub||'';$('sub').hidden=!q.sub;$('birth').hidden=q.k!=='sky';$('opts').hidden=!q.o;$('back').hidden=!S.i;$('err').textContent='';
  $('opts').innerHTML=q.o?q.o().map(o=>`<button data-v="${o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></button>`).join(''):'';if(f)$('q').focus({preventScroll:true})}
-const pools=(e,v=S.all)=>e.innerHTML=[[0,'選んだ100冊'],[1,`全作品${BOOKS.length.toLocaleString()}冊`]].map(([k,t])=>`<button data-p="${k}" aria-pressed="${+v===k}">${t}</button>`).join('');
+const pools=(e,v=S.all)=>e.innerHTML=[[0,'厳選100冊'],[1,`全作品${BOOKS.length.toLocaleString()}冊`]].map(([k,t])=>`<button data-p="${k}" aria-pressed="${+v===k}">${t}</button>`).join('');
 $('pool').onclick=e=>{const p=e.target.closest('button')?.dataset.p;if(p){S.all=p==='1';draw()}};
 function finish(f){S.now=nowSky();S.out=pick(S);S.msg=null;S.seen=[...new Set([...S.seen,S.out[0]])];
  if(!f)return draw();scrollTo(0,0);if(calm())return draw(1);
@@ -245,14 +257,17 @@ function finish(f){S.now=nowSky();S.out=pick(S);S.msg=null;S.seen=[...new Set([.
 let rest;const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,hour=new Date().getHours();
 
 const sunBox=g=>{const s=g.sign[0],x=SUN[s],w=you()?'その人':'あなた';return`<section id="sun"><h2>${w}の人生のテーマ</h2><div class="sun"><svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="25" fill="${EL[s%4]}"/>${ZOD[s]}</svg><div><p class="small" style="margin:0">${w}の太陽</p><p class="big">${SIGN[s]}座</p><p style="margin:4px 0 0">${x[0]}</p></div></div><p>${x[1]}が、人生のテーマになりやすいです。</p><dl><div><dt>役に立ちやすい本の分野</dt><dd>${x[3]}</dd></div><div><dt>手に取りたい表紙の色</dt><dd>${x[4].map(c=>`<span class="sw"><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</dd></div><div><dt>気にとめたい言葉</dt><dd>${x[5]}</dd></div></dl><p class="small" style="margin:16px 0 0">${g.sunEdge?'この日は太陽が星座を移る日です。生まれた時刻を入れると、太陽の星座が正確になります。':''}今回の1冊は、ほかの星や今の気分も合わせて選んでいます。分野や色は、本屋さんで次の本を探すときのヒントにしてください。『星のビブリオ占い』（星尾夜見）を参考にしました。</p></section>`};
+/* 生まれた日の10の星。どの星も診断に使い、選ばれた本との相性も示す */
+const WHAT=['人生のテーマ','心が安らぐこと','考え方、伝え方','好きなこと、楽しみ方','行動する力','伸びやすいところ','時間をかけて育つところ','変化を起こす力','夢や理想','深く生まれ変わる力'];
+const tenBox=(g,b)=>`<section><h2>${you()?'その人':'あなた'}が生まれた日の、10の星</h2><p>太陽から冥王星まで、10の星すべての星座を見て選びました。印は、今回の1冊との相性です。</p><ul class="ten">${PN.map((n,p)=>{const s=g.sign[p],a=asp(s,b[5]);return`<li><svg viewBox="-20 -20 40 40" aria-hidden="true">${PLA[p]}</svg><div><p class="small" style="margin:0">${n}：${WHAT[p]}</p><p class="big">${SIGN[s]}座${a?`<span class="fit${a>1.5?' hi':''}">${a===3?'同じ星座':a===2?'とても好相性':a===1?'補い合う':'好相性'}</span>`:''}</p><p style="margin:0">「${KEY[s]}」がテーマになりやすいです。</p></div></li>`}).join('')}</ul><p class="small" style="margin:14px 0 0">天王星、海王星、冥王星はゆっくり動くため、同じ世代でほぼ共通です。診断では、ほかの星より軽めに見ています。${g.moonEdge?'この日は月が星座を移る日です。生まれた時刻を入れると、月の星座が正確になります。':''}</p></section>`;
 function result(f){const[a,...o]=S.out,b=BOOKS[a],g=S.sky;if(S.msg==null)S.msg=message(b);
  $('res').innerHTML=`<p style="margin:0 0 6px;font-weight:700">${you()?'教えていただきありがとうございます！その人に贈る、運命の1冊です。':'教えていただきありがとうございます！あなたの運命の1冊です。'}</p><div class="one">${cover(b,'main')}<div><span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h2 class="title" id="rt" tabindex="-1">${b[0]}</h2><p class="small">${b[1]}／サンマーク出版</p>${b[8]?`<p>${b[8]}です。</p>`:''}</div></div><h3>選ばれた理由</h3><ul>${reasons(a).map(r=>`<li>${r}</li>`).join('')}</ul>
  <div class="row">${link(b,!store(b)?'公式ストアで著者の本を見る':you()?'公式ストアで贈る':b[3]?'公式ストアで試し読み':'公式ストアで見る','pri')}<button id="jump">もう一度診断する</button></div>${you()&&store(b)?'<p class="small" style="margin:10px 0 0">商品ページの「この本を贈る」から、ギフトコードを購入できます。</p>':''}`;
  let nc=S.cat,nm=S.mood,na=S.all;
  $('more').innerHTML=`<div class="in">
  ${g?sunBox(g):''}<section><h2>体、心、社会から1冊ずつ</h2><div class="three">${S.out.slice().sort((x,y)=>BOOKS[x][4]-BOOKS[y][4]).map(i=>{const x=BOOKS[i];return`<div>${cover(x)}<br><span class="pill" style="background:var(--c${x[4]})">${CAT[x[4]]}</span><h3><a href="${url(x)}" target="_blank" rel="noopener">${x[0]}</a></h3><p class="small">${x[1]}</p><p>${x[8]?x[8]+'です。':''}${i===a?'<b>今回の1冊です。</b>':''}</p></div>`}).join('')}</div></section>
- ${g?`<section><h2>${you()?'その人':'あなた'}が生まれた日の星</h2><div class="three">${[[0,'生き方、社会との向き合い方'],[1,'心が安らぐこと'],[4,'体を動かす力']].map(([p,t])=>`<div><p class="small" style="margin:0">${PN[p]}：${t}</p><p class="big">${SIGN[g.sign[p]]}座</p><p>${KEY[g.sign[p]]}</p></div>`).join('')}</div>${g.moonEdge?'<p class="small">この日は月が星座を移る日です。生まれた時刻を入れると、月の星座が正確になります。</p>':''}</section>`:''}
- <section><h2>今日の空と、星の動き</h2>${S.now?`<div class="moon">${moonPic(S.now.phase)}<div><p class="big">${phn(S.now.phase)}（${SIGN[S.now.sign[1]]}座）</p><p>${today()}</p></div></div>`:''}${skyTable()}<p class="small" style="margin:12px 0 0">逆行は、地球から見て星が後ろに進むように見える時期です。天王星、海王星、冥王星は動きが遅く、同じ世代でほぼ共通のため、診断の計算には入れていません。</p></section>
+ ${g?tenBox(g,b):''}
+ <section><h2>今日の空と、星の動き</h2>${S.now?`<div class="moon">${moonPic(S.now.phase)}<div><p class="big">${phn(S.now.phase)}（${SIGN[S.now.sign[1]]}座）</p><p>${today()}</p></div></div>`:''}${skyTable()}<p class="small" style="margin:12px 0 0">逆行は、地球から見て星が後ろに進むように見える時期です。天王星、海王星、冥王星は動きが遅く、同じ世代でほぼ共通のため、診断では軽めに見ています。</p></section>
  <section id="again"><h2>気分を変えて、もう一度</h2><p>${g?'生年月日はそのままで、':''}気になる分野と気分を選び直せます。一度出た本は、しばらく出ません。</p>
  <h3>本棚</h3><div class="row" id="rp" style="margin:0 0 18px"></div><h3>気になる分野</h3><div class="row" id="rc" style="margin:0 0 18px"></div><h3>今ほしい気分</h3><div class="row" id="rm" style="margin:0"></div><div class="row"><button class="pri" id="redo">別の1冊を選ぶ</button><button id="reset">最初からやり直す</button></div>
  ${S.seen.length>1?`<p class="small" style="margin:18px 0 0">これまでに出た本：${S.seen.map(i=>'『'+BOOKS[i][0]+'』').join('')}</p>`:''}</section></div>
