@@ -68,6 +68,7 @@ section{padding-block:40px}#more>.in>section+section{border-top:2px solid var(--
 #wish{display:flex;gap:10px;margin:14px 0}#w{flex:1;min-height:58px;border-radius:29px;padding-inline:24px;font-size:17px;border-color:#fff;box-shadow:var(--lift)}#wish button{min-height:58px;border-radius:29px;padding-inline:28px}
 #chips{margin:0}#chips button{min-height:44px;font-weight:500;border-color:transparent}
 #hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}#hits div{background:var(--paper);border-radius:20px;padding:18px 20px;box-shadow:var(--lift);display:flex;flex-direction:column;align-items:flex-start}#hits p{margin:0 0 8px}#hits .go{margin-top:auto;min-height:44px;font-size:15px}
+.best{font-size:14px;font-weight:700;color:var(--hot);border:2px solid var(--hot);border-radius:16px;padding:1px 12px;margin-bottom:10px}
 #care{background:var(--paper);border-radius:20px;padding:18px 20px;margin-top:18px}#care p{margin:0}
 ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}ol.steps b{display:block;font-size:18px}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--line);font-weight:500}th{font-size:14px;font-weight:700}tbody th{font-size:16px}td b{color:var(--hot)}td b,td span,tbody th{white-space:nowrap}
@@ -343,7 +344,10 @@ const SKIP=new Set('知,方,方法,本,人,自分,今,今日,明日,毎日,最�
 const HEAVY=/死|亡|別れ|喪|看取|最期|病|がん|癌|事件|闘/;/* 死別や重い病気の本は、こうした言葉を入れた人にだけ出す */
 const HELP=/死にた|消えた[いく]|消えてしまいた|自殺|自死|いなくなりた|生き(て|る).{0,6}(たくない|つら|辛|疲)/;
 const nk=t=>t.normalize('NFKC').toLowerCase(),TX=BOOKS.map(b=>[nk(b[0]),nk(b[8]||''),nk(b[1])]);
-function search(q){const t=nk(q).trim(),help=HELP.test(t);if(!t)return{help,hits:[],near:[]};
+/* 製作者のいちおし。[言葉, 書名] の言葉に合う検索で先頭に出し、印をつける */
+const PUSH=[[/恋|片思い|失恋|彼氏|彼女|好きな人|人間関係|人付き合い|人づきあい/,BOOKS.findIndex(b=>b[0]==='愛とは、怖れを手ばなすこと')]];
+const pushed=q=>PUSH.filter(p=>p[1]>=0&&p[0].test(nk(q))).map(p=>p[1]);
+function search(q){const t=nk(q).trim().replace(/(人間関係|人付き合い|人づきあい|恋愛?)(に|で)(疲れ|つかれ)[たてる]*/,'$1'),help=HELP.test(t);if(!t)return{help,hits:[],near:[]};
  const con=help?[[0,'寄り添|ほっと|励ま|癒や|癒し|休む|休み|ゆるめ|安らぎ|やさしい言葉']]:WISH.filter(w=>w[0].test(t)),near=con.map(w=>new RegExp(w[1],'g'));
  const tok=help?[]:[...new Set(t.match(/[一-龠々]{2,}|[一-龠々](?=[をがのはにでもや、。\s]|$)|[一-龠々][いきしちみりえけせてねべめれ]|[ァ-ヶー]{2,}|[a-z0-9]{2,}/g)||[])].filter(x=>!SKIP.has(x)&&!(/[ぁ-ん]/.test(x)&&SKIP.has(x[0]))),sky={...S,all:true,mood:null,door:null},hits=[];
  TX.forEach(([a,b,w],i)=>{if(help&&(BOOKS[i][9]||BOOKS[i][4]!==1))return;let v=0,k=0;
@@ -352,14 +356,14 @@ function search(q){const t=nk(q).trim(),help=HELP.test(t);if(!t)return{help,hits
   for(const r of near){const m=new Set(a.match(r)||[]).size,n=new Set(b.match(r)||[]).size;if(m||n){k++;v+=Math.min(m,2)*3+Math.min(n,2)*2.5}}
   if(BOOKS[i][9]&&v<20&&!HEAVY.test(t)&&!tok.some(x=>x.length>1&&a.includes(x)))return;if(k>1)v+=5*(k-1);if(v>0)hits.push([v+score(i,sky)*.12,i])});
  hits.sort((x,y)=>y[0]-x[0]);const top=hits.length?hits[0][0]:0;
- return{help,hits:hits.filter(x=>x[0]>=top*.4).slice(0,30).map(x=>x[1]),near:con.map(w=>w[1].split('|')[0].replace(/\(.*/,''))}}
+ const up=help?[]:pushed(q);return{help,hits:[...up,...hits.filter(x=>x[0]>=top*.4).map(x=>x[1]).filter(i=>!up.includes(i))].slice(0,30),near:con.map(w=>w[1].split('|')[0].replace(/\(.*/,''))}}
 /*SEARCH*/
 let hit=[],show=6;
-const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];return`<div>${cover(b)}<span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h3>${b[0]}</h3><p class="small">${b[1]}</p>${b[8]?`<p>${b[8]}です。</p>`:''}${link(b,store(b)?'公式ストアで見る':'公式ストアで著者の本を見る')}</div>`}).join('');$('wm').hidden=hit.length<=show};
+const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];return`<div>${pushed(S.q||'').includes(i)?'<span class="best">製作者のいちおし</span>':''}${cover(b)}<span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h3>${b[0]}</h3><p class="small">${b[1]}</p>${b[8]?`<p>${b[8]}です。</p>`:''}${link(b,store(b)?'公式ストアで見る':'公式ストアで著者の本を見る')}</div>`}).join('');$('wm').hidden=hit.length<=show};
 function seek(){const q=S.q=$('w').value.trim(),r=search(q);hit=r.hits;show=6;$('care').hidden=!r.help;
  if(r.help)$('care').innerHTML='<h3>話してくれて、ありがとうございます</h3><p>とてもつらいときは、本より先に、人の声を頼ってください。よりそいホットライン <b>0120-279-338</b>、#いのちSOS <b>0120-061-338</b> で、電話で話を聞いてもらえます。ほかの窓口は、<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener">厚生労働省の「まもろうよ こころ」</a>にあります。今すぐ危ないときは、119番に電話してください。</p>';
  $('wn').textContent=!q?'気になっていることを、ひとことだけでも入れてみてください。':r.help?'今は無理に読まなくて大丈夫です。気持ちを休める本を、そっと置いておきます。':hit.length?`教えてくれて、ありがとうございます。「${q}」に近い本です。${r.near.length?'「'+r.near.slice(0,4).join('」「')+'」なども手がかりにしました。':''}`:`「${q}」に近い本は見つかりませんでした。「眠り」「お金」「人間関係」のような短い言葉でも試してみてください。`;cards()}
-$('chips').innerHTML=['眠りが浅い','人間関係に疲れた','自信がほしい','やる気が続かない','お金の不安','子育てに悩んでいる'].map(x=>`<button type="button">${x}</button>`).join('');
+$('chips').innerHTML=['眠りが浅い','人間関係に疲れた','恋愛に悩んでいる','自信がほしい','やる気が続かない','お金の不安','子育てに悩んでいる'].map(x=>`<button type="button">${x}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){$('w').value=b.textContent;seek()}};
 $('wish').onsubmit=e=>{e.preventDefault();seek()};$('wm').onclick=()=>{show+=12;cards()};
 addEventListener('claude:export',e=>e.detail.setRows?.('#list',BOOKS.map(b=>({書名:b[0],著者:b[1],分野:CAT[b[4]],紹介:b[8],リンク:url(b)}))));
