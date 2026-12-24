@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>明日の一冊診断</title>
+<title>魂が選ぶ一冊診断</title>
 <meta name="claude:search" content="生年月日から天体の位置を計算し、今の気分や気になる分野と合わせて、100冊または全作品1,246冊の本から1冊を選ぶ診断サイト。「あなたの知りたいことは？」に悩みを言葉で入れて、近い本を探すこともできる。大切な人へ贈る1冊の診断、選び直しもできる。水色の空からクリーム色の日なたへ続く画面に、星座と惑星の絵が並ぶホロスコープ。本占い、ブックレコメンド、book horoscope quiz。">
 <meta name="robots" content="noindex">
-<meta name="description" content="生まれた日の星と、今日の空と、今の気分から、明日読みたい1冊を選びます。">
-<meta property="og:title" content="明日の一冊診断">
-<meta property="og:description" content="生まれた日の星と、今日の空と、今の気分から、明日読みたい1冊を選びます。">
+<meta name="description" content="生まれた日の星と、今日の空と、今の気分から、あなたの運命の1冊を選びます。">
+<meta property="og:title" content="魂が選ぶ一冊診断">
+<meta property="og:description" content="生まれた日の星と、今日の空と、今の気分から、あなたの運命の1冊を選びます。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 /* 上は空、下へ行くほど日なたとお湯の色。色はここで変える */
@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
 .in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
-h1{font-size:clamp(32px,4.8vw,50px);line-height:1.15;font-weight:900;margin:0 0 8px}
+h1{font-size:clamp(25px,3.7vw,42px);line-height:1.3;font-weight:900;margin:0 0 10px}h1 span{display:inline-block}h1 span:first-child{margin-left:-.45em}
 h2{font-size:clamp(23px,3.2vw,30px);line-height:1.4;font-weight:900;margin:0 0 12px;text-wrap:balance}
 h3{font-size:18px;line-height:1.5;font-weight:900;margin:0 0 6px}
 p{margin:0 0 12px}.small{font-size:14px;line-height:1.7}a{color:inherit}
@@ -29,7 +29,7 @@ p{margin:0 0 12px}.small{font-size:14px;line-height:1.7}a{color:inherit}
 @keyframes sway{to{transform:translateX(-70px)}}
 .top{position:relative;display:grid;grid-template:"head art" auto "panel art" 1fr/minmax(0,1fr) minmax(0,1.08fr);gap:0 32px;padding-block:32px 40px;min-height:640px}
 .head{grid-area:head}#panel{grid-area:panel}.art{grid-area:art;align-self:center}
-#hi{font-weight:700;margin:0 0 4px}
+#hi{font-weight:700;font-size:clamp(17px,1.7vw,20px);margin:0 0 4px}
 #wheel{width:100%;max-width:560px;display:block;margin:auto;overflow:visible}
 #wheel line.r{stroke-linecap:round;transition:stroke-dasharray .9s ease-out,opacity .9s}
 #wheel text{font-weight:900;text-anchor:middle;dominant-baseline:central;fill:var(--ink);paint-order:stroke;stroke-width:3.5px;stroke-linejoin:round}
@@ -82,7 +82,7 @@ footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
 </style></head><body>
 <div class="hero"><svg class="cloud" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 70a22 22 0 0 1 2-44a34 34 0 0 1 62-6a27 27 0 0 1 44 12a20 20 0 0 1 26 38z"/></svg><svg class="cloud" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 70a22 22 0 0 1 2-44a34 34 0 0 1 62-6a27 27 0 0 1 44 12a20 20 0 0 1 26 38z"/></svg><svg class="cloud" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 70a22 22 0 0 1 2-44a34 34 0 0 1 62-6a27 27 0 0 1 44 12a20 20 0 0 1 26 38z"/></svg><i class="mote" style="left:6%;width:8px;height:8px;animation-delay:-1s"></i><i class="mote" style="left:17%;width:5px;height:5px;animation-delay:-6s"></i><i class="mote" style="left:29%;width:10px;height:10px;animation-delay:-10s"></i><i class="mote" style="left:44%;width:6px;height:6px;animation-delay:-3s"></i><i class="mote" style="left:57%;width:9px;height:9px;animation-delay:-12s"></i><i class="mote" style="left:68%;width:5px;height:5px;animation-delay:-8s"></i><i class="mote" style="left:81%;width:8px;height:8px;animation-delay:-5s"></i><i class="mote" style="left:93%;width:6px;height:6px;animation-delay:-0s"></i>
 <div class="in top" id="top">
-<div class="head"><p id="hi">今日もおつかれさまです。</p><h1>明日の一冊診断</h1><p id="lead">生まれた日の星と、今日の空と、今の気分から1冊を選びます。日なたでひと休みするつもりで、ゆっくりどうぞ。</p></div>
+<div class="head"><p id="hi">あなたの明日を晴れ晴れと。</p><h1><span>「運命の本」が見つかる</span> <span>魂が選ぶ一冊診断</span></h1><p id="lead">生まれた日の星と、今日の空と、今の気分から1冊を選びます。湯船に浸かるような気持ちで、気楽に診断していってください。</p></div>
 <div id="panel">
 <div id="ask"><div id="pool" class="row" role="group" aria-label="本棚" style="margin:0"></div><div id="prog"></div><h2 id="q" tabindex="-1"></h2><p id="sub"></p><div id="opts"></div>
 <div id="birth" hidden><div class="row"><select id="by" aria-label="生まれた年"></select><select id="bm" aria-label="月"></select><select id="bd" aria-label="日"></select></div>
@@ -109,14 +109,14 @@ footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
 <p class="small" style="margin:18px 0 0">星座で本を選ぶこと、新月や満月、水星逆行に合わせて読むことは、『星のビブリオ占い』（星尾夜見）の公開されている紹介文と目次を参考にしました。計算と本の割り当てはこのサイト独自のもので、同書の診断結果とは異なります。占いは楽しみとしてお使いください。</p></section></div>
 <section class="in" id="books"><h2>本棚の一覧</h2><div class="row" id="lp" style="margin:0 0 14px"></div><p>100冊の本棚は、ミリオンセラー、公式の累計ランキング、50周年のロングセラー紹介、話題作などから、このサイトが選びました。</p>
 <div class="row" id="tabs"></div><div class="row"><input id="find" type="search" placeholder="書名や著者で探す" aria-label="書名や著者で探す"><span id="cnt" role="status"></span></div><div id="list"></div><div class="row"><button id="next">もっと見る</button></div></section>
-<footer><div class="in"><p>ここまで見てくれて、ありがとうございます。</p><p>個人が作った試作サイトです。サンマーク出版の公式サービスではありません。本の紹介文はこのサイトのために書いたもので、出版社の文章ではありません。</p><p>表紙画像の出典：<a href="https://bookstore.sunmark.co.jp/" target="_blank" rel="noopener">本とTREE BOOK STORE（サンマーク出版）</a>。企画提案用の試作として表示しています。一般公開する際は、サンマーク出版様の許可をいただいたうえで使用します。</p><p style="margin:0">健康の本は、治療の代わりにはなりません。体や心がつらいときは、医療機関や身近な人にも相談してください。</p></div></footer>
+<footer><div class="in"><p>ここまで見てくれて、ありがとうございます。</p><p>このサイトは個人で制作したもので、サンマーク出版様とは関係ありません。公式から差し止めのご要請をいただいた場合は、直ちに公開を停止いたします。本の紹介文はこのサイトのために書いたもので、出版社の文章ではありません。</p><p>表紙画像の出典：<a href="https://bookstore.sunmark.co.jp/" target="_blank" rel="noopener">本とTREE BOOK STORE（サンマーク出版）</a>。</p><p style="margin:0">健康の本は、治療の代わりにはなりません。体や心がつらいときは、医療機関や身近な人にも相談してください。</p></div></footer>
 <script src="astronomy.js"></script><script src="books.js"></script><script src="books-all.js"></script>
 <script>{
 /* ===== 運営の設定。実際にキャンペーンを行うときだけ open を true にし、期間などを note に書く ===== */
-const CAMPAIGN={open:false,tag:'明日の一冊診断',note:''};
-/* 結果に出す表紙。本とTREE BOOK STORE の画像を直接読み込む。false にすると書名入りの絵だけになる。一般公開の前に、サンマーク出版の許可を得ること */
+const CAMPAIGN={open:false,tag:'魂が選ぶ一冊診断',note:''};
+/* 結果に出す表紙。本とTREE BOOK STORE の画像を直接読み込む。false にすると書名入りの絵だけになる */
 const COVER=true;
-const HOME='https://claude.ai/artifact/Luv6STair8T7aswcNwqCkS';
+const HOME='https://supiyamasupihiro.github.io/ashita-no-issatsu/';
 const SITE=/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin+location.pathname:HOME;
 
 const $=i=>document.getElementById(i),mod=(a,n)=>((a%n)+n)%n;
@@ -214,8 +214,8 @@ function reasons(i){const b=BOOKS[i],r=[],n=S.now,top=(k,W)=>W.map((w,p)=>[asp(k
  if(n){const[v,p]=top(n,NOWW.map((w,p)=>n.back[p]?w/2:w));if(v)r.push(`今日の${PN[p]}は${SIGN[n.sign[p]]}座${p>1?(n.back[p]?'で逆行中':'を順行中'):''}。${S.sky?'この本を後押ししています':`${how(n.sign[p],b)}の「${KEY[b[5]]}」に近い本です`}`);
   if(wax(n)&&/[UI]/.test(b[6]))r.push('月が満ちていく時期なので、学びや前進の本を後押ししました');else if(!wax(n)&&/[HLC]/.test(b[6]))r.push('月が欠けていく時期なので、心と体をゆるめる本を後押ししました')}
  if(b[6].includes(S.mood))r.push(`「${ml(S.mood)}」に合う本です`);if(b[7]===S.door)r.push(S.door?'悩みに、少し違う角度から触れられます':'悩みに、まっすぐ向き合えます');return r}
-const message=b=>`${you()&&S.name?S.name+'さんへ\n\n':''}`+(you()?`「${b[0]}」という本を見つけて、あなたのことを思い出しました。\n\n${b[8]?b[8]+'です。\n\n':''}急がなくて大丈夫。気が向いたときに開いてみてください。\n\nよかったら、あなたも診断してみてね。\n${SITE}`:`私の「明日の一冊」は、『${b[0]}』でした。\n\nあなたにはどんな本が出るか、よかったら試してみてください。\n${SITE}`);
-const post=b=>`https://x.com/intent/post?text=${encodeURIComponent((you()?'大切な人に贈りたい1冊は':'私の「明日の一冊」は')+`『${b[0]}』でした。\n\n#${CAMPAIGN.tag}\n`)}&url=${encodeURIComponent(SITE)}`;
+const message=b=>`${you()&&S.name?S.name+'さんへ\n\n':''}`+(you()?`「${b[0]}」という本を見つけて、あなたのことを思い出しました。\n\n${b[8]?b[8]+'です。\n\n':''}急がなくて大丈夫。気が向いたときに開いてみてください。\n\nよかったら、あなたも診断してみてね。\n${SITE}`:`私の「運命の1冊」は、『${b[0]}』でした。\n\nあなたにはどんな本が出るか、よかったら試してみてください。\n${SITE}`);
+const post=b=>`https://x.com/intent/post?text=${encodeURIComponent((you()?'大切な人に贈りたい1冊は':'私の「運命の1冊」は')+`『${b[0]}』でした。\n\n#${CAMPAIGN.tag}\n`)}&url=${encodeURIComponent(SITE)}`;
 function draw(f){const d=!!S.out;$('ask').hidden=d;$('wait').hidden=true;$('res').hidden=$('more').hidden=!d;$('top').classList.toggle('res',d);$('top').classList.toggle('going',!d&&S.i>0);wheel();if(d)return result(f);
  const q=Q[S.i];$('prog').innerHTML=Q.map((_,i)=>`<i class="${i<=S.i?'on':''}"></i>`).join('');$('q').textContent=you()&&q.y||q.q;$('pool').hidden=S.i>0;pools($('pool'));$('sub').textContent=q.sub||'';$('sub').hidden=!q.sub;$('birth').hidden=q.k!=='sky';$('opts').hidden=!q.o;$('back').hidden=!S.i;$('err').textContent='';
  $('opts').innerHTML=q.o?q.o().map(o=>`<button data-v="${o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></button>`).join(''):'';if(f)$('q').focus({preventScroll:true})}
@@ -226,9 +226,9 @@ function finish(f){S.now=nowSky();S.out=pick(S);S.msg=null;S.seen=[...new Set([.
  /* 結果の前に、ひと息つく間 */
  $('ask').hidden=$('res').hidden=$('more').hidden=true;$('wait').hidden=false;$('wait').focus({preventScroll:true});clearTimeout(rest);rest=setTimeout(()=>draw(1),2200)}
 let rest;const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,hour=new Date().getHours();
-$('hi').textContent=(hour<4||hour>17?'こんばんは。':hour<11?'おはようございます。':'こんにちは。')+(hour<11&&hour>3?'今日もゆるやかに始めましょう。':'今日もおつかれさまです。');
+
 function result(f){const[a,...o]=S.out,b=BOOKS[a],g=S.sky;if(S.msg==null)S.msg=message(b);
- $('res').innerHTML=`<p style="margin:0 0 6px;font-weight:700">${you()?'だれかを想う時間を、ありがとうございます。その人に贈る1冊です。':'診断してくれて、ありがとうございます。あなたの明日の1冊です。'}</p><div class="one">${cover(b,'main')}<div><span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h2 class="title" id="rt" tabindex="-1">${b[0]}</h2><p class="small">${b[1]}／サンマーク出版</p>${b[8]?`<p>${b[8]}です。</p>`:''}</div></div><h3>選ばれた理由</h3><ul>${reasons(a).map(r=>`<li>${r}</li>`).join('')}</ul>
+ $('res').innerHTML=`<p style="margin:0 0 6px;font-weight:700">${you()?'教えていただきありがとうございます！その人に贈る、運命の1冊です。':'教えていただきありがとうございます！あなたの運命の1冊です。'}</p><div class="one">${cover(b,'main')}<div><span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h2 class="title" id="rt" tabindex="-1">${b[0]}</h2><p class="small">${b[1]}／サンマーク出版</p>${b[8]?`<p>${b[8]}です。</p>`:''}</div></div><h3>選ばれた理由</h3><ul>${reasons(a).map(r=>`<li>${r}</li>`).join('')}</ul>
  <div class="row">${link(b,!store(b)?'公式ストアで著者の本を見る':you()?'公式ストアで贈る':b[3]?'公式ストアで試し読み':'公式ストアで見る','pri')}<button id="jump">もう一度診断する</button></div>${you()&&store(b)?'<p class="small" style="margin:10px 0 0">商品ページの「この本を贈る」から、ギフトコードを購入できます。</p>':''}`;
  let nc=S.cat,nm=S.mood,na=S.all;
  $('more').innerHTML=`<div class="in">
