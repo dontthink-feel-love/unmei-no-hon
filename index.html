@@ -51,6 +51,7 @@ label{font-weight:700}label input{display:block;margin-top:4px}
 textarea{width:100%;min-height:190px;border-radius:16px;border:2px solid var(--line);background:var(--paper);padding:14px;font-size:16px;line-height:1.7;resize:vertical}
 #wait{padding-block:36px}#wait svg{width:92px;display:block;margin-bottom:10px}.steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{from{opacity:.25}to{transform:translateY(-5px);opacity:1}}
 .mark,#list .mark{width:fit-content;font-size:14px;font-weight:700;line-height:1.5;color:var(--hot);border:2px solid var(--hot);border-radius:14px;padding:3px 12px;margin:4px 0 10px}
+.why{background:var(--tint,rgba(240,140,60,.14));border-radius:14px;padding:12px 14px}
 .pill{display:inline-block;color:#fff;border-radius:20px;padding:2px 14px;font-weight:700;font-size:14px;margin-bottom:8px}
 .title{font-size:clamp(25px,3.6vw,36px);line-height:1.35;overflow-wrap:anywhere}
 ul{padding-left:1.2em;margin:0 0 14px}
@@ -109,7 +110,7 @@ footer{background:var(--foot);color:#ffeed6;padding-block:26px;font-size:14px}
 <div><h3>1. 生まれた日の星を見る</h3><p>「魂の設計図」といわれる西洋占星術の考え方をもとに、生まれた日の、太陽から冥王星まで10の星すべての位置から本を選びます。例えば、太陽は自分の人生のテーマになりやすい本、月は心が安らぐ本、火星は体を動かす力になる本を選ぶ手がかりです。</p></div>
 <div><h3>2. 今日の空を重ねる</h3><p>今日の星の位置も合わせて見ます。逆行中（後ろに進むように見える時期）の星は、影響をひかえめにしています。月が満ちる間は学ぶ本や前を向く本、欠ける間は休む本や笑える本が少し出やすくなります。水星の逆行中は、違う角度から気持ちに触れる本が出やすくなります。</p></div>
 <div><h3>3. 気分と合わせて1冊にする</h3><p>選んだ気分に合う本の中から、10の星との相性がいちばん高い本を選びます。同じ星座の人に同じ本ばかり出ないように、出やすい本と出にくい本の差もならしています。空は毎日動くので、同じ答えでも日によって結果が変わることがあります。</p></div></div>
-<h3 style="margin-top:22px">言葉で探すとき</h3><p>「あなたの知りたいことは？」では、入れた言葉と、意味の近い言葉を、書名と紹介文から探します。近さが同じくらいの本は、今日の空と相性のよい順に並びます。</p><h3>2つの本棚</h3><p>「厳選100冊」の本棚は、ミリオンセラーや話題作から選んだ本です。全作品の本棚は、公式ストアに載っていた1,245冊です。どの本も、公式ストアなどの説明文を読んで星座と気分を割り当て、紹介文を書きました。ストアにない絶版の本などは入っていません。</p><p>病気や死別、事件などを扱う58冊は、思いがけず届くとつらい場合があるため、診断では選ばず、一覧にだけ載せています。</p>
+<h3 style="margin-top:22px">言葉で探すとき</h3><p>「あなたの知りたいことは？」では、入れた言葉と、意味の近い言葉を、書名と紹介文から探します。近さが同じくらいの本は、今日の空と相性のよい順に並びます。悩みによっては、製作者が選んだ本を先に並べています。『生き方』は、製作者が何度も読んでいる本なので、多くの悩みでご紹介しています。</p><h3>2つの本棚</h3><p>「厳選100冊」の本棚は、ミリオンセラーや話題作から選んだ本です。全作品の本棚は、公式ストアに載っていた1,245冊です。どの本も、公式ストアなどの説明文を読んで星座と気分を割り当て、紹介文を書きました。ストアにない絶版の本などは入っていません。</p><p>病気や死別、事件などを扱う58冊は、思いがけず届くとつらい場合があるため、診断では選ばず、一覧にだけ載せています。</p>
 <p class="small" style="margin:18px 0 0">星座で本を選ぶこと、新月や満月、水星逆行に合わせて読むことは、『星のビブリオ占い』（星尾夜見）の公開されている紹介文と目次を参考にしました。計算と本の割り当てはこのサイト独自のもので、同書の診断結果とは異なります。占いは楽しみとしてお使いください。</p></section></div>
 <section class="in" id="books"><h2>本棚の一覧</h2><div class="row" id="lp" style="margin:0 0 14px"></div><p>「厳選100冊」の本棚は、ミリオンセラー、公式の累計ランキング、50周年のロングセラー紹介、話題作などから、このサイトが選びました。</p>
 <div class="row" id="tabs"></div><div class="row"><input id="find" type="search" placeholder="書名や著者で探す" aria-label="書名や著者で探す"><span id="cnt" role="status"></span></div><div id="list"></div><div class="row"><button id="next">もっと見る</button></div></section>
@@ -180,7 +181,7 @@ const moods=cat=>Object.keys(MOOD).filter(m=>cat!==0||m!=='C');
 /*TEST*/
 const cover=(b,c='')=>`<span class="cov ${c}" style="--k:var(--c${b[4]})"><b aria-hidden="true">${b[0]}</b><i aria-hidden="true">${b[1]}</i>${COVER&&!b[2].startsWith('http')?`<img src="https://bookstore.sunmark.co.jp/static/covers/${b[2]}.jpg" alt="『${b[0].replace(/"/g,'&quot;')}』の表紙" loading="lazy" onerror="/jpg$/.test(this.src)?this.src=this.src.replace(/jpg$/,'png'):this.remove()">`:''}</span>`;
 /* 特別な本につけるマーク。書名:言葉 */
-const MARK={'新版 生き方':'製作者も何度も読む、人生のバイブル'},mark=b=>MARK[b[0]]?`<p class="mark">${MARK[b[0]]}</p>`:'';
+const MARK={'生き方':'製作者も何度も読む、人生のバイブル','新版 生き方':'製作者も何度も読む、人生のバイブル'},mark=b=>MARK[b[0]]?`<p class="mark">${MARK[b[0]]}</p>`:'';
 const url=b=>b[2].startsWith('http')?b[2]:'https://bookstore.sunmark.co.jp/pd/'+b[2],store=b=>!b[2].startsWith('http');
 const fresh=who=>({i:who?1:0,who,sky:null,cat:null,mood:null,door:null,seen:[],out:null,name:'',msg:null,all:S?S.all:false,now:nowSky()});
 let S=null,tab=0,la=0,lim=40;S=fresh(null);
@@ -349,10 +350,23 @@ const nk=t=>t.normalize('NFKC').toLowerCase(),TX=BOOKS.map(b=>[nk(b[0]),nk(b[8]|
 /* [言葉, 書名, 書名…] の言葉に合う検索で、その本を先に並べる（印はつけない） */
 const PUSH=[
 [/恋|片思い|失恋|彼氏|彼女|好きな人|人間関係|人付き合い|人づきあい/,'新版 ゆるしのレッスン'],
-[/人間関係|人付き合い|人づきあい/,'新版 生き方'],
 [/体調|風邪|病気がち|病弱|体が弱|具合が悪/,'病気にならない生き方','新版 小さいことにくよくよするな！','回復人 体中の細胞が疲れにつよくなる','大丈夫なふりして生きてる人の体に効く こわばり筋ほぐし','心と体が自在に使える「気の呼吸」','血流がすべて整う食べ方'],
 [/くよくよ|クヨクヨ|(小さ[いな]|細かい|ささいな)こと/,'新版 小さいことにくよくよするな！']];
 const pushed=q=>[...new Set(PUSH.filter(p=>p[0].test(nk(q))).flatMap(p=>p.slice(1)))].map(t=>BOOKS.findIndex(b=>b[0]===t)).filter(i=>i>=0);
+/* 『生き方』は多くの悩みで紹介する。[言葉, 並べる位置(0=先頭 1=2番目), 悩みに合わせたおすすめ文]。上から順に、最初に合ったものを使う */
+const WAYB=BOOKS.findIndex(b=>b[2]==='bt-g9av1m9khx'),WAY=[
+[/(?<!失)恋|好きな人|彼氏|彼女|婚活|片思い/,1,'愛されているか、不安になるときに。「何をしてもらえるか」から「何をしてあげられるか」へ。利他の心にふれると、好きな人との向き合い方も変わっていきます。'],
+[/人間関係|人付き合い|人づきあい|苦手な人|ママ友|嫌われ/,1,'人に合わせすぎて、疲れたときに。「どう思われるか」より「人として正しいか」で考える軸が持てると、まわりに振り回されにくくなります。'],
+[/子育て|育児|子ども|子供|息子|娘|イヤイヤ|反抗期/,1,'正解が多すぎて、迷うときに。うそをつかない、欲張らない、人を思いやる。子どもに伝えたい当たり前のことを、人生の軸にした本です。親子で大切にしたいことが見えてきます。'],
+[/体調|風邪|病気がち|病弱|体が弱|具合が悪/,1,'体調がゆらぐと、心まで沈みやすいもの。うれしいときは素直に喜ぶ、そんな心の整え方も説く本です。治し方の本ではありませんが、弱った日の心を支えてくれます。'],
+[/眠|寝|ねむ/,1,'考えごとで、頭が休まらない夜に。結果を焦らなくていい、積み重ねはちゃんと実を結ぶ。そう思えると、明日への焦りが少しほどけていきます。'],
+[/お金|貯金|貯め|投資|稼|年収|給料|借金|収入/,1,'お金のことを考えるほど、不安になるときに。「足るを知る」、そしてまず人の役に立つ。お金に振り回されないための、心の土台をつくってくれる本です。'],
+[/やる気|続か|三日坊主|先延ばし|サボ|だらだら/,1,'大きな目標の前で、止まってしまうときに。努力を積み重ねれば、平凡は非凡に変わると説く本です。今日の小さな一歩にも意味があると思えて、また前に進めます。'],
+[/自信|自己肯定|自分[をが](好き|嫌|きら)|比べ|劣等/,1,'いまの能力だけで、自分を決めなくて大丈夫。人生の結果は、考え方と熱意と能力のかけ算だと説く本です。考え方は、今日から変えていけます。'],
+[/辞め|退職/,1,'続けるか、離れるか、迷うときに。損か得かではなく「人として何が正しいか」に立ち返る本です。まわりの声から少し離れて、自分で納得できる答えを探す助けになります。'],
+[/仕事|職場|会社|転職|働|上司|部下|キャリア|営業|経営/,0,'うまくいかない今も、よくなっていく途中です。すべてをよりよくしようとする宇宙の流れに心を合わせ、目の前の仕事に打ち込む。そうして道を開いてきた人の哲学が、もう一度進む力をくれます。']];
+/* 重い病気や死別、心が限界に近い言葉のときは出さない */
+const way=q=>{const t=nk(q);return HELP.test(t)||HEAVY.test(t.replace(/がん[ばじ]/g,''))||/うつ|鬱|パワハラ|過労|休職|限界/.test(t)?null:WAY.find(w=>w[0].test(t))};
 function search(q){const t=nk(q).trim().replace(/(人間関係|人付き合い|人づきあい|恋愛?)(に|で)(疲れ|つかれ)[たてる]*/,'$1'),help=HELP.test(t);if(!t)return{help,hits:[],near:[]};
  const con=help?[[0,'寄り添|ほっと|励ま|癒や|癒し|休む|休み|ゆるめ|安らぎ|やさしい言葉']]:WISH.filter(w=>w[0].test(t)),near=con.map(w=>new RegExp(w[1],'g'));
  const tok=help?[]:[...new Set(t.match(/[一-龠々]{2,}|[一-龠々](?=[をがのはにでもや、。\s]|$)|[一-龠々][いきしちみりえけせてねべめれ]|[ァ-ヶー]{2,}|[a-z0-9]{2,}/g)||[])].filter(x=>!SKIP.has(x)&&!(/[ぁ-ん]/.test(x)&&SKIP.has(x[0]))),sky={...S,all:true,mood:null,door:null},hits=[];
@@ -362,14 +376,15 @@ function search(q){const t=nk(q).trim().replace(/(人間関係|人付き合い|�
   for(const r of near){const m=new Set(a.match(r)||[]).size,n=new Set(b.match(r)||[]).size;if(m||n){k++;v+=Math.min(m,2)*3+Math.min(n,2)*2.5}}
   if(BOOKS[i][9]&&v<20&&!HEAVY.test(t)&&!tok.some(x=>x.length>1&&a.includes(x)))return;if(k>1)v+=5*(k-1);if(v>0)hits.push([v+score(i,sky)*.12,i])});
  hits.sort((x,y)=>y[0]-x[0]);const top=hits.length?hits[0][0]:0;
- const up=help?[]:pushed(q);return{help,hits:[...up,...hits.filter(x=>x[0]>=top*.4).map(x=>x[1]).filter(i=>!up.includes(i))].slice(0,30),near:con.map(w=>w[1].split('|')[0].replace(/\(.*/,''))}}
+ const up=help?[]:pushed(q),all=[...up,...hits.filter(x=>x[0]>=top*.4).map(x=>x[1]).filter(i=>!up.includes(i))],wy=way(q);if(wy){const k=all.indexOf(WAYB);if(k>=0)all.splice(k,1);all.splice(wy[1],0,WAYB)}
+ return{help,hits:all.slice(0,30),near:con.map(w=>w[1].split('|')[0].replace(/\(.*/,''))}}
 /*SEARCH*/
 let hit=[],show=6;
-const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];return`<div>${cover(b)}<span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h3>${b[0]}</h3>${mark(b)}<p class="small">${b[1]}</p>${b[8]?`<p>${b[8]}です。</p>`:''}${link(b,store(b)?'公式ストアで見る':'公式ストアで著者の本を見る')}</div>`}).join('');$('wm').hidden=hit.length<=show};
+const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];return`<div>${cover(b)}<span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h3>${b[0]}</h3>${mark(b)}<p class="small">${b[1]}</p>${b[8]?`<p>${b[8]}です。</p>`:''}${i===WAYB&&way(S.q||'')?`<p class="why">${way(S.q)[2]}</p>`:''}${link(b,store(b)?'公式ストアで見る':'公式ストアで著者の本を見る')}</div>`}).join('');$('wm').hidden=hit.length<=show};
 function seek(){const q=S.q=$('w').value.trim(),r=search(q);hit=r.hits;show=6;$('care').hidden=!r.help;
  if(r.help)$('care').innerHTML='<h3>話してくれて、ありがとうございます</h3><p>とてもつらいときは、本より先に、人の声を頼ってください。よりそいホットライン <b>0120-279-338</b>、#いのちSOS <b>0120-061-338</b> で、電話で話を聞いてもらえます。ほかの窓口は、<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener">厚生労働省の「まもろうよ こころ」</a>にあります。今すぐ危ないときは、119番に電話してください。</p>';
  $('wn').textContent=!q?'気になっていることを、ひとことだけでも入れてみてください。':r.help?'今は無理に読まなくて大丈夫です。気持ちを休める本を、そっと置いておきます。':hit.length?`教えてくれて、ありがとうございます。「${q}」に近い本です。${r.near.length?'「'+r.near.slice(0,4).join('」「')+'」なども手がかりにしました。':''}`:`「${q}」に近い本は見つかりませんでした。「眠り」「お金」「人間関係」のような短い言葉でも試してみてください。`;cards()}
-$('chips').innerHTML=['体調を崩しやすい','眠りが浅い','人間関係に疲れた','恋愛に悩んでいる','自信がほしい','やる気が続かない','お金の不安','子育てに悩んでいる'].map(x=>`<button type="button">${x}</button>`).join('');
+$('chips').innerHTML=['体調を崩しやすい','眠りが浅い','仕事がうまくいかない','人間関係に疲れた','恋愛に悩んでいる','自信がほしい','やる気が続かない','お金の不安','子育てに悩んでいる'].map(x=>`<button type="button">${x}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){$('w').value=b.textContent;seek()}};
 $('wish').onsubmit=e=>{e.preventDefault();seek()};$('wm').onclick=()=>{show+=12;cards()};
 addEventListener('claude:export',e=>e.detail.setRows?.('#list',BOOKS.map(b=>({書名:b[0],著者:b[1],分野:CAT[b[4]],紹介:b[8],リンク:url(b)}))));
