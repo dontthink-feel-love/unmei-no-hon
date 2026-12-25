@@ -348,7 +348,7 @@ const nk=t=>t.normalize('NFKC').toLowerCase(),TX=BOOKS.map(b=>[nk(b[0]),nk(b[8]|
 const PUSH=[
 [/恋|片思い|失恋|彼氏|彼女|好きな人|人間関係|人付き合い|人づきあい/,'新版 ゆるしのレッスン'],
 [/人間関係|人付き合い|人づきあい/,'新版 生き方'],
-[/体調|風邪|病気がち|病弱|体が弱|具合が悪/,'病気にならない生き方','新版 小さいことにくよくよするな！'],
+[/体調|風邪|病気がち|病弱|体が弱|具合が悪/,'病気にならない生き方','回復人 体中の細胞が疲れにつよくなる','大丈夫なふりして生きてる人の体に効く こわばり筋ほぐし','心と体が自在に使える「気の呼吸」','血流がすべて整う食べ方','新版 小さいことにくよくよするな！'],
 [/くよくよ|クヨクヨ|(小さ[いな]|細かい|ささいな)こと/,'新版 小さいことにくよくよするな！']];
 const pushed=q=>[...new Set(PUSH.filter(p=>p[0].test(nk(q))).flatMap(p=>p.slice(1)))].map(t=>BOOKS.findIndex(b=>b[0]===t)).filter(i=>i>=0);
 function search(q){const t=nk(q).trim().replace(/(人間関係|人付き合い|人づきあい|恋愛?)(に|で)(疲れ|つかれ)[たてる]*/,'$1'),help=HELP.test(t);if(!t)return{help,hits:[],near:[]};
@@ -367,7 +367,7 @@ const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];
 function seek(){const q=S.q=$('w').value.trim(),r=search(q);hit=r.hits;show=6;$('care').hidden=!r.help;
  if(r.help)$('care').innerHTML='<h3>話してくれて、ありがとうございます</h3><p>とてもつらいときは、本より先に、人の声を頼ってください。よりそいホットライン <b>0120-279-338</b>、#いのちSOS <b>0120-061-338</b> で、電話で話を聞いてもらえます。ほかの窓口は、<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener">厚生労働省の「まもろうよ こころ」</a>にあります。今すぐ危ないときは、119番に電話してください。</p>';
  $('wn').textContent=!q?'気になっていることを、ひとことだけでも入れてみてください。':r.help?'今は無理に読まなくて大丈夫です。気持ちを休める本を、そっと置いておきます。':hit.length?`教えてくれて、ありがとうございます。「${q}」に近い本です。${r.near.length?'「'+r.near.slice(0,4).join('」「')+'」なども手がかりにしました。':''}`:`「${q}」に近い本は見つかりませんでした。「眠り」「お金」「人間関係」のような短い言葉でも試してみてください。`;cards()}
-$('chips').innerHTML=['体調を崩しやすい','眠りが浅い','小さいことにクヨクヨする','人間関係に疲れた','恋愛に悩んでいる','自信がほしい','やる気が続かない','お金の不安','子育てに悩んでいる'].map(x=>`<button type="button">${x}</button>`).join('');
+$('chips').innerHTML=['体調を崩しやすい','眠りが浅い','人間関係に疲れた','恋愛に悩んでいる','自信がほしい','やる気が続かない','お金の不安','子育てに悩んでいる'].map(x=>`<button type="button">${x}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){$('w').value=b.textContent;seek()}};
 $('wish').onsubmit=e=>{e.preventDefault();seek()};$('wm').onclick=()=>{show+=12;cards()};
 addEventListener('claude:export',e=>e.detail.setRows?.('#list',BOOKS.map(b=>({書名:b[0],著者:b[1],分野:CAT[b[4]],紹介:b[8],リンク:url(b)}))));
