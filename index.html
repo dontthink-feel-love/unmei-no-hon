@@ -51,7 +51,7 @@ label{font-weight:700}label input{display:block;margin-top:4px}
 textarea{width:100%;min-height:190px;border-radius:16px;border:2px solid var(--line);background:var(--paper);padding:14px;font-size:16px;line-height:1.7;resize:vertical}
 #wait{padding-block:36px}#wait svg{width:92px;display:block;margin-bottom:10px}.steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{from{opacity:.25}to{transform:translateY(-5px);opacity:1}}
 .mark,#list .mark{width:fit-content;font-size:14px;font-weight:700;line-height:1.5;color:var(--hot);border:2px solid var(--hot);border-radius:14px;padding:3px 12px;margin:4px 0 10px}
-.why{background:var(--tint,rgba(240,140,60,.14));border-radius:14px;padding:12px 14px}
+.why{background:var(--tint,rgba(240,140,60,.14));border-radius:14px;padding:12px 14px}.say b{font-size:14px;color:var(--hot)}
 .pill{display:inline-block;color:#fff;border-radius:20px;padding:2px 14px;font-weight:700;font-size:14px;margin-bottom:8px}
 .title{font-size:clamp(25px,3.6vw,36px);line-height:1.35;overflow-wrap:anywhere}
 ul{padding-left:1.2em;margin:0 0 14px}
@@ -380,7 +380,7 @@ function search(q){const t=nk(q).trim().replace(/(人間関係|人付き合い|�
  return{help,hits:all.slice(0,30),near:con.map(w=>w[1].split('|')[0].replace(/\(.*/,''))}}
 /*SEARCH*/
 let hit=[],show=6;
-const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];return`<div>${cover(b)}<span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h3>${b[0]}</h3>${mark(b)}<p class="small">${b[1]}</p>${b[8]?`<p>${b[8]}です。</p>`:''}${i===WAYB&&way(S.q||'')?`<p class="why">${way(S.q)[2]}</p>`:''}${link(b,store(b)?'公式ストアで見る':'公式ストアで著者の本を見る')}</div>`}).join('');$('wm').hidden=hit.length<=show};
+const cards=()=>{$('hits').innerHTML=hit.slice(0,show).map(i=>{const b=BOOKS[i];return`<div>${cover(b)}<span class="pill" style="background:var(--c${b[4]})">${CAT[b[4]]}</span><h3>${b[0]}</h3>${mark(b)}<p class="small">${b[1]}</p>${b[8]?`<p>${b[8]}です。</p>`:''}${i===WAYB&&way(S.q||'')?`<p class="why">${way(S.q)[2]}</p><p class="say"><b>製作者のコメント</b><br>文章の美しさにも圧倒され、日本人の大和魂に響く本です。</p>`:''}${link(b,store(b)?'公式ストアで見る':'公式ストアで著者の本を見る')}</div>`}).join('');$('wm').hidden=hit.length<=show};
 function seek(){const q=S.q=$('w').value.trim(),r=search(q);hit=r.hits;show=6;$('care').hidden=!r.help;
  if(r.help)$('care').innerHTML='<h3>話してくれて、ありがとうございます</h3><p>とてもつらいときは、本より先に、人の声を頼ってください。よりそいホットライン <b>0120-279-338</b>、#いのちSOS <b>0120-061-338</b> で、電話で話を聞いてもらえます。ほかの窓口は、<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener">厚生労働省の「まもろうよ こころ」</a>にあります。今すぐ危ないときは、119番に電話してください。</p>';
  $('wn').textContent=!q?'気になっていることを、ひとことだけでも入れてみてください。':r.help?'今は無理に読まなくて大丈夫です。気持ちを休める本を、そっと置いておきます。':hit.length?`教えてくれて、ありがとうございます。「${q}」に近い本です。${r.near.length?'「'+r.near.slice(0,4).join('」「')+'」なども手がかりにしました。':''}`:`「${q}」に近い本は見つかりませんでした。「眠り」「お金」「人間関係」のような短い言葉でも試してみてください。`;cards()}
